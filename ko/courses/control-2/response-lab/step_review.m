@@ -1,7 +1,7 @@
 %% 1-1  |  수레의 정지 위치와 필요한 공간
-% 긴 레일에서 수레 앞면이 0 m에서 출발해 1 m에 정착하도록 합니다.
+% 정지한 수레의 앞면을 0 m에서 출발시킵니다. t = 0부터 목표 위치를 1 m로 유지합니다. 마지막 표본과 수렴값은 다를 수 있습니다.
 % 같은 수레에 두 설정 A와 B가 있습니다. 목표 위치에서 앞면 위치까지의 Transfer Function(전달함수)입니다.
-% Control System Toolbox에서 Run Section을 누르세요. 두 설정의 Steady-State Error(정상상태 오차)부터 읽습니다.
+% MATLAB의 Control System Toolbox가 필요합니다. 영상 번호에 맞는 구간을 선택하고 Run Section으로 실행하세요. 두 설정의 Steady-State Error부터 읽습니다.
 t = (0:0.01:10)';
 A = tf(1,[1 2 1]); B = tf(4,[1 2 4]);
 disp('Final error in metres: A and B')
@@ -34,6 +34,7 @@ xlabel('Time (s)'); ylabel('Output')
 % H의 두 Pole(극점)은 -2에 겹칩니다. 분자에 상수를 곱하는 경우와 Zero를 추가하는 경우를 구별하세요.
 
 %% 1-3  |  세 개의 눈금
+% 0~10초를 0.01초 간격으로 읽습니다. 첫 도달은 기준값 이상인 첫 표본입니다. Rise Time은 최종값의 10%에서 90%까지 걸린 시간입니다. Settling Time은 허용대를 마지막으로 벗어난 다음 표본의 시각입니다.
 % 영상과 같은 0.01초 표본 기준입니다. 90% 도달 시각과 Rise Time(상승시간)을 비교하세요.
 t = (0:0.01:10)';
 B = tf(4,[1 2 4]);
@@ -62,39 +63,37 @@ for curve = [a y]
     disp([t(find(curve>=.9,1)) max(curve) max(curve)<limit])
 end
 
-%% 1-4  |  별표 곡선 만들기
-% Zero가 없는 표준형 Second-Order System입니다. B에서 wn만 2에서 3으로 바꿉니다.
-% 준비 신호와 Settling Time(정착시간)이 언제인지, 목표를 얼마나 지나는지 확인하세요.
-% zeta를 0.75로 바꾸면 어느 신호가 늦고 어느 시각이 빨라지나요?
-% 0.5로 돌리고 별표와의 차이를 읽습니다. 그림은 원래 B와 이번 응답을 비교합니다.
+%% 1-4  |  같은 봉우리, 더 짧은 시간
+% 먼저 B의 시간축만 ⅔로 줄입니다. 이어서 ωₙ = 3 rad/s에서 ζ = 0.50과 0.75를 비교합니다. 집게가 0.80초 안에 준비를 시작하려면 0.90 m 첫 도달 시각을, 2초 안에 수레가 안정돼야 한다면 Settling Time을 보세요. Rise Time은 10%에서 90%까지 걸린 시간입니다.
 t = (0:0.01:10)';
 B = tf(4,[1 2 4]);
-% wn = Natural Frequency(고유진동수), zeta = Damping Ratio(감쇠비)
-wn = 3; zeta = 0.5;
-trial = tf(wn^2,[1 2*zeta*wn wn^2])
-star = tf(9,[1 3 9]); % 2-3에서도 그대로 쓸 기준
-b = step(B,t); y = step(trial,t);
-% 1-3과 같은 0.01초 간격에서 비교합니다.
-disp('B then trial / first 0.9 (s), Settling Time 2% (s), peak (m), peak time (s)')
-for v = [b y]
-    first90 = find(v>=0.9,1);
+wn = 3;
+zeta = [0.50 0.75];
+curves = step(B,t);
+for z = zeta
+    trial = tf(wn^2,[1 2*z*wn wn^2]);
+    curves(:,end+1) = step(trial,t);
+end
+disp('B, zeta 0.50, zeta 0.75 / first 90% (s), Rise Time (s), Settling Time (s), peak (m), peak time (s)')
+for v = curves
+    t10 = t(find(v>=0.1,1)); t90 = t(find(v>=0.9,1));
     lastOut = find(abs(v-1)>0.02,1,'last');
     [top,idx] = max(v);
+    settled = NaN;
     if lastOut < numel(t)
         settled = t(lastOut+1);
-    else
-        settled = NaN;
     end
-    disp([t(first90) settled top t(idx)])
+    disp([t90 t90-t10 settled top t(idx)])
 end
-figure; plot(t,b,'--','Color',[.1 .45 .78],'LineWidth',2); hold on
-plot(t,y,'Color',[.9 .43 .05],'LineWidth',2); grid on; ylim([0 1.4])
-legend('B','Trial'); xlim([0 6]); xlabel('Time (s)'); ylabel('Output')
-% 별표 곡선과 일치할 때 분모 가운데 항을 확인하세요.
-disp('largest difference from star'); disp(max(abs(y-step(star,t))))
+figure; tiledlayout(2,1)
+nexttile; plot(t,curves(:,1:2),'LineWidth',2); grid on
+legend('B','zeta 0.50'); axis([0 6 0 1.4]); ylabel('Position (m)')
+nexttile; plot(t,curves(:,2:3),'LineWidth',2); grid on
+legend('zeta 0.50','zeta 0.75'); axis([0 6 0 1.4]); xlabel('Time (s)'); ylabel('Position (m)')
 
 %% 2-1  |  목표를 지나쳤을 때 Control Force가 향하는 쪽
-% 수레 질량 1 kg, 점성 마찰 2 N*s/m, 목표 1 m. 양의 방향은 오른쪽입니다.
+% 질량 1 kg, 점성 마찰계수 2 N·s/m입니다. 오른쪽이 양의 방향이고, 측정한 위치를 그대로 되돌리는 Unity Negative Feedback을 사용합니다.
+% 이 수레는 이미 만들어져 있습니다. 여기서 우리가 설계할 것은 모터에 보낼 지령입니다. 구동력에 따른 수레의 움직임을 나타내는 Plant G(s)는 주어져 있고, 제어기에서 조절할 수 있는 값은 K입니다. Controller(제어기)는 오차 e = r − y를 보고 구동력 지령 u = Ke를 정합니다. 모터가 지령대로 힘을 낸다고 가정합니다. G(s) = Y(s)/U(s) = 1/[s(s+2)], T(s) = Y(s)/R(s) = KG(s)/(1+KG(s)).
 % 위치를 0.8, 1, 1.1 m로 바꿔 보세요. Control Force와 속도를 구분하세요.
 s = tf('s'); G = 1/(s*(s+2));
 K = 4; position = 0.8;
@@ -126,28 +125,26 @@ xlabel('Time (s)'); ylabel('Position minus target (m)');
 % Control Error는 1-y입니다. 목표를 넘은 쪽이 위로 보이도록 y-1을 그렸습니다.
 % K = 4에서 처음과 다음 봉우리의 높이를 목표 기준으로 읽어 보세요.
 
-%% 2-3  |  별표와 수레의 응답 비교
-% 1-4의 별표를 다시 불러옵니다. 1 m 목표에 대한 위치로 읽습니다.
-% 0.9 m 준비 신호와 최대 위치를 1-4와 같은 순서로 읽습니다.
-% K = 4로 B를 확인합니다. 9로 바꾸기 전에 별표와 겹칠지 예상하세요.
-% K를 바꿀 때마다 feedback을 포함해 구간 전체를 다시 실행하세요.
+%% 2-3  |  제어기 K와 수레의 움직임
+% 설치된 수레의 G(s) = 1 / [s(s+2)]와 제어기 C(s) = K를 씁니다. 조절할 값은 K입니다. 목표는 1-4에서 B의 최대 위치를 유지하며 시간을 ⅔로 줄인 응답입니다. 목표 위치는 1 m, 벽은 1.20 m입니다. 먼저 K = 4로 실행하고, K = 9로 바꿔 다시 실행하세요. 0.90 m까지 걸린 시간과 최대 위치를 비교하세요. 가운데 항도 일치하나요?
 s = tf('s'); G = 1/(s*(s+2)); t = (0:0.01:10)';
-star = tf(9,[1 3 9]);
+desired = tf(9,[1 3 9]);
 K = 4;
 T = feedback(K*G,1)
-disp('star vs cart poles'); disp([pole(star) pole(T)])
-ref = step(star,t); y = step(T,t);
-disp('star then cart / first 0.9 (s), peak, overshoot (%)')
+disp('desired vs cart poles'); disp([pole(desired) pole(T)])
+ref = step(desired,t); y = step(T,t);
+disp('desired then cart / first 0.9 (s), peak, overshoot (%)')
 for v = [ref y]
     disp([t(find(v>=0.9,1)) max(v) 100*(max(v)-1)])
 end
 figure; plot(t,ref,'--','Color',[.9 .43 .05],'LineWidth',2); hold on
 plot(t,y,'Color',[.13 .55 .22],'LineWidth',2); grid on; ylim([0 1.4])
-legend('Star','Cart'); xlim([0 6]); xlabel('Time (s)'); ylabel('Position (m)')
+legend('Desired','Cart'); xlim([0 6]); xlabel('Time (s)'); ylabel('Position (m)')
 % 분모의 상수항을 9로 맞췄을 때 s의 계수도 일치하나요?
-disp('star then cart / wn, zeta'); disp([3 .5;sqrt(K) 1/sqrt(K)])
+disp('desired then cart / wn, zeta'); disp([3 .5;sqrt(K) 1/sqrt(K)])
 
 %% 2-4  |  허용 Overshoot를 Damping Ratio 조건으로 바꾸기
+% 이 수레에서 K = 1이면 위치가 1 m에 단조롭게 접근합니다. K > 1일 때 최대 위치는 1 + exp(−π/√(K−1)) m입니다. 표본에서 읽은 최대 위치와 미세한 차이가 날 수 있습니다. 벽에 닿는 경우도 제외하므로 반올림하기 전에 경계와 비교하세요.
 % 표준형 Second-Order System K/(s^2+2s+K)에서 wn=sqrt(K), zeta=1/sqrt(K)입니다.
 % 최종값은 1 m입니다. 벽과의 접촉 기준을 10%에서 5%로 줄일 때 K=2.5가 통과할지 예상하세요.
 % 먼저 Damping Ratio를 대조합니다. 필요한 식은 아래에 있습니다.

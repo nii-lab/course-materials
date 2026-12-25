@@ -1,7 +1,7 @@
 %% 1-1  |  Cart position and required clearance
-% The front of the cart starts at 0 m and settles at 1 m on a long rail.
+% The cart starts at rest with its front at 0 m. Apply a 1 m reference step at t = 0. The last sample can differ from the limiting value.
 % A and B are two settings of the same cart. Each transfer function maps target position to front position.
-% With Control System Toolbox installed, select Run Section. Read the steady-state error for each setting.
+% Use MATLAB with Control System Toolbox. Select the section matching the episode and choose Run Section. Read the steady-state error for both settings.
 t = (0:0.01:10)';
 A = tf(1,[1 2 1]); B = tf(4,[1 2 4]);
 disp('Final error in metres: A and B')
@@ -34,6 +34,7 @@ xlabel('Time (s)'); ylabel('Output')
 % H has a double pole at -2. How does scaling the numerator differ from adding a zero?
 
 %% 1-3  |  Three timing measurements
+% Sample from 0 to 10 s in 0.01 s steps. First arrival uses the first sample at or above the threshold. Rise time runs from 10% to 90% of the final value. Settling time is the time of the first sample after the last excursion outside the band.
 % Use the same 0.01 s sampling interval as in the video. Compare the first time at 90% with rise time.
 t = (0:0.01:10)';
 B = tf(4,[1 2 4]);
@@ -62,39 +63,37 @@ for curve = [a y]
     disp([t(find(curve>=.9,1)) max(curve) max(curve)<limit])
 end
 
-%% 1-4  |  Make the starred curve
-% This standard second-order system has no zeros. Starting from B, change only wn from 2 to 3.
-% Read the trigger time, settling time and overshoot.
-% Set zeta to 0.75. Which event occurs later and which occurs earlier?
-% Restore 0.5 and read the difference from the star. The graph compares the trial with the original B.
+%% 1-4  |  Same peak, less time
+% Compress B to two thirds of its original duration. At ωₙ = 3 rad/s compare ζ = 0.50 and 0.75. For a preparation deadline of 0.80 s, check the first 0.90 m crossing. For settling within 2 s, check the 2% settling time. Rise time measures the interval from 10% to 90%.
 t = (0:0.01:10)';
 B = tf(4,[1 2 4]);
-% wn = natural frequency, zeta = damping ratio
-wn = 3; zeta = 0.5;
-trial = tf(wn^2,[1 2*zeta*wn wn^2])
-star = tf(9,[1 3 9]); % Use the same reference in 2-3.
-b = step(B,t); y = step(trial,t);
-% Compare at 0.01 s intervals as in 1-3.
-disp('B then trial / first 0.9 (s), Settling Time 2% (s), peak (m), peak time (s)')
-for v = [b y]
-    first90 = find(v>=0.9,1);
+wn = 3;
+zeta = [0.50 0.75];
+curves = step(B,t);
+for z = zeta
+    trial = tf(wn^2,[1 2*z*wn wn^2]);
+    curves(:,end+1) = step(trial,t);
+end
+disp('B, zeta 0.50, zeta 0.75 / first 90% (s), Rise Time (s), Settling Time (s), peak (m), peak time (s)')
+for v = curves
+    t10 = t(find(v>=0.1,1)); t90 = t(find(v>=0.9,1));
     lastOut = find(abs(v-1)>0.02,1,'last');
     [top,idx] = max(v);
+    settled = NaN;
     if lastOut < numel(t)
         settled = t(lastOut+1);
-    else
-        settled = NaN;
     end
-    disp([t(first90) settled top t(idx)])
+    disp([t90 t90-t10 settled top t(idx)])
 end
-figure; plot(t,b,'--','Color',[.1 .45 .78],'LineWidth',2); hold on
-plot(t,y,'Color',[.9 .43 .05],'LineWidth',2); grid on; ylim([0 1.4])
-legend('B','Trial'); xlim([0 6]); xlabel('Time (s)'); ylabel('Output')
-% When the curves match, check the middle term in the denominator.
-disp('largest difference from star'); disp(max(abs(y-step(star,t))))
+figure; tiledlayout(2,1)
+nexttile; plot(t,curves(:,1:2),'LineWidth',2); grid on
+legend('B','zeta 0.50'); axis([0 6 0 1.4]); ylabel('Position (m)')
+nexttile; plot(t,curves(:,2:3),'LineWidth',2); grid on
+legend('zeta 0.50','zeta 0.75'); axis([0 6 0 1.4]); xlabel('Time (s)'); ylabel('Position (m)')
 
 %% 2-1  |  Which way does the control force act past the target?
-% Cart mass 1 kg, viscous friction coefficient 2 N*s/m, target 1 m. Right is positive.
+% The cart has mass 1 kg and viscous friction coefficient 2 N·s/m. Right is positive. Unity negative feedback returns the measured position directly.
+% We design the rule for commanding the motor on an existing cart. The cart’s mass and viscous friction already determine G(s), the transfer function from drive force to position. The controller sets the drive force command u = Ke from position error e = r − y. Assume the motor delivers the commanded force. G(s) = Y(s)/U(s) = 1/[s(s+2)], T(s) = Y(s)/R(s) = KG(s)/(1+KG(s)).
 % Try positions of 0.8, 1 and 1.1 m. Compare the directions of the control force and velocity.
 s = tf('s'); G = 1/(s*(s+2));
 K = 4; position = 0.8;
@@ -126,28 +125,26 @@ xlabel('Time (s)'); ylabel('Position minus target (m)');
 % Control error is 1-y. Plot y-1 to show excursions beyond the target above zero.
 % For K = 4, read the first two positive peaks relative to the target.
 
-%% 2-3  |  Compare the star with the cart response
-% Use the star from 1-4 as a position response to a 1 m target.
-% Read the 0.9 m trigger time and maximum position in the same order as in 1-4.
-% Check B with K = 4. Before changing K to 9, predict whether the curves will coincide.
-% After changing K, rerun the entire section, including feedback.
+%% 2-3  |  The cart and its proportional controller
+% Aim for B with the same peak in two thirds of the time, as in 1-4. The target position is 1 m and the wall is at 1.20 m. Run K = 4 and then K = 9. Compare the first 0.90 m crossing and the peak. Do the middle terms match?
 s = tf('s'); G = 1/(s*(s+2)); t = (0:0.01:10)';
-star = tf(9,[1 3 9]);
+desired = tf(9,[1 3 9]);
 K = 4;
 T = feedback(K*G,1)
-disp('star vs cart poles'); disp([pole(star) pole(T)])
-ref = step(star,t); y = step(T,t);
-disp('star then cart / first 0.9 (s), peak, overshoot (%)')
+disp('desired vs cart poles'); disp([pole(desired) pole(T)])
+ref = step(desired,t); y = step(T,t);
+disp('desired then cart / first 0.9 (s), peak, overshoot (%)')
 for v = [ref y]
     disp([t(find(v>=0.9,1)) max(v) 100*(max(v)-1)])
 end
 figure; plot(t,ref,'--','Color',[.9 .43 .05],'LineWidth',2); hold on
 plot(t,y,'Color',[.13 .55 .22],'LineWidth',2); grid on; ylim([0 1.4])
-legend('Star','Cart'); xlim([0 6]); xlabel('Time (s)'); ylabel('Position (m)')
+legend('Desired','Cart'); xlim([0 6]); xlabel('Time (s)'); ylabel('Position (m)')
 % When both constant terms equal 9, do the coefficients of s match?
-disp('star then cart / wn, zeta'); disp([3 .5;sqrt(K) 1/sqrt(K)])
+disp('desired then cart / wn, zeta'); disp([3 .5;sqrt(K) 1/sqrt(K)])
 
 %% 2-4  |  From allowable overshoot to a damping ratio requirement
+% For this cart, K = 1 gives a monotonic approach to 1 m. For K > 1 the peak position is 1 + exp(−π/√(K−1)) m. The sampled peak may differ slightly. Compare before rounding. Touching the wall counts as a failure.
 % For the standard second-order system K/(s^2+2s+K), wn=sqrt(K) and zeta=1/sqrt(K).
 % The final position is 1 m. Predict whether K=2.5 will still pass when the wall clearance drops from 10% to 5%.
 % Compare the damping ratios first. The formulas are given below.
