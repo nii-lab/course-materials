@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>제어공학2 · 다시 그려 보는 응답</title><style>#main[data-response-lab] *{box-sizing:border-box}#main[data-response-lab]{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}#main[data-response-lab]{max-width:1180px;margin:auto;padding:24px 32px 60px}#main[data-response-lab] h1,#main[data-response-lab] h2,#main[data-response-lab] h3{line-height:1.38;letter-spacing:-.035em;margin:0 0 10px}#main[data-response-lab] h1{font-size:clamp(25px,3vw,35px)}#main[data-response-lab] p{margin:0 0 14px}#main[data-response-lab] b,#main[data-response-lab] strong{color:var(--green)}#main[data-response-lab] .muted,#main[data-response-lab] small{color:var(--muted)}#main[data-response-lab] small{font-size:14px}#main[data-response-lab] .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#main[data-response-lab] .spread{justify-content:space-between}#main[data-response-lab] nav:not([data-niil-frame]){display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0 24px}#main[data-response-lab] button,#main[data-response-lab] textarea,#main[data-response-lab] input{font:inherit}#main[data-response-lab] a,#main[data-response-lab] button,#main[data-response-lab] summary{cursor:pointer;font-weight:640}#main[data-response-lab] a{text-underline-offset:4px}#main[data-response-lab] button{padding:7px 12px;background:var(--tint);color:var(--ink);border-radius:9px;border:1px solid var(--line);font-size:15px}#main[data-response-lab] button:hover,#main[data-response-lab] nav:not([data-niil-frame]) a:hover{border-color:var(--green)}#main[data-response-lab] nav:not([data-niil-frame]) a,#main[data-response-lab] .dl{text-decoration:none;color:var(--ink);background:var(--tint);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:15px}#main[data-response-lab] .dl{font-size:13px;padding:6px 10px}#main[data-response-lab] details{margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:11px}#main[data-response-lab] details[open]>summary{margin-bottom:10px}#main[data-response-lab] textarea{display:block;resize:vertical;width:100%;min-height:85px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}#main[data-response-lab] a:focus-visible,#main[data-response-lab] button:focus-visible,#main[data-response-lab] summary:focus-visible,#main[data-response-lab] input:focus-visible{outline:3px solid #e9a045;outline-offset:2px}#main[data-response-lab] [hidden]{display:none!important}@media (max-width:720px){#main[data-response-lab]{padding:16px 14px 42px}#main[data-response-lab] nav:not([data-niil-frame]){grid-template-columns:repeat(2,1fr);margin:12px 0;gap:5px}#main[data-response-lab] nav:not([data-niil-frame]) a,#main[data-response-lab] button{font-size:14px;padding:7px 9px}#main[data-response-lab] details{padding:11px}#main[data-response-lab] .row{gap:6px}#main[data-response-lab] small{font-size:13px}}#main[data-response-lab]{background:#0c1c2a;color:#e9f0f3;--muted:#adc4ce;--green:#cff4a0;--ink:#eff8fc;--line:#304756;--tint:#152c3c;--active:#cff4a0}#main[data-response-lab] a{color:#b5e3ff}#main[data-response-lab] h1{margin:14px 0 6px}#main[data-response-lab] .board{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(270px,1fr);gap:18px;align-items:start}#main[data-response-lab] .work{padding:18px;background:#102636;border-radius:16px;border:1px solid var(--line)}#main[data-response-lab] .guide{padding:8px}#main[data-response-lab] .graph{width:100%;display:block}#main[data-response-lab] #measurement{background:#1e3a4b;border-radius:10px;padding:13px 15px;min-height:60px;margin-top:8px}#main[data-response-lab] #controls{min-height:42px}#main[data-response-lab] #steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#main[data-response-lab] input[type=range]{accent-color:#cff4a0;max-width:100%;width:200px}#main[data-response-lab] button:disabled{opacity:.4;cursor:default}#main[data-response-lab] .soft{margin:13px 0;color:#cfdee5}#main[data-response-lab] .control{padding:12px;background:#1a3445;border-radius:10px}#main[data-response-lab] .control p{margin:0 0 6px}#main[data-response-lab] #feedback{display:block;margin-top:7px;color:#ffd49a}#main[data-response-lab] #result{margin-top:14px;padding:14px;background:#193b3c;border-radius:10px}#main[data-response-lab] #result b{font-size:18px}#main[data-response-lab] .data{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:14px;font-variant-numeric:tabular-nums}#main[data-response-lab] .data div{padding:3px 4px}#main[data-response-lab] #notes{margin-top:16px}#main[data-response-lab] textarea{background:#0e2230;color:white}#main[data-response-lab] summary{color:#aff0d0}#main[data-response-lab] .key{letter-spacing:.08em}#main[data-response-lab] .act{margin:12px 0}#main[data-response-lab] #fig{position:relative}#main[data-response-lab] #facts{padding-bottom:10px}#main[data-response-lab] #facts p{margin:4px 0}#main[data-response-lab] .topline{border-bottom:1px solid var(--line);padding-bottom:13px}#main[data-response-lab] .active{color:#112615;background:var(--green);border-color:var(--green)}#main[data-response-lab] .primary{background:#cff4a0;color:#102330}#main[data-response-lab] #experiment{scroll-margin-top:12px}#main[data-response-lab] code{color:#b9e1ff}#main[data-response-lab] pre{background:#091823;padding:14px;border-radius:10px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-size:14px}#main[data-response-lab] #controls label{display:flex;flex-wrap:wrap;align-items:center;gap:7px}#main[data-response-lab] #question{font-size:20px;line-height:1.5;margin:16px 0 12px}#main[data-response-lab] #foot{font-size:14px;margin-top:28px}@media (max-width:840px){#main[data-response-lab] .board{grid-template-columns:1fr;gap:9px}#main[data-response-lab] .guide{display:contents}#main[data-response-lab] .board #steps{grid-row:1}#main[data-response-lab] .board #question{grid-row:2;margin:0}#main[data-response-lab] .board .work{grid-row:3}#main[data-response-lab] .work{padding:10px}#main[data-response-lab] .data{gap:3px;font-size:13px}#main[data-response-lab] .data div{padding:3px 1px}}#main[data-response-lab] #bridge a{display:inline-block;font-size:15px;margin-top:10px;color:#ffc58a}#main[data-response-lab] #measurement b{font-weight:700}#main[data-response-lab] .graph text{font-family:inherit}#main[data-response-lab] #controls{margin-bottom:5px}#main[data-response-lab] .work{min-width:0}#main[data-response-lab] #guide{min-width:0}#main[data-response-lab] #status{overflow-wrap:anywhere}@media (max-width:720px){#main[data-response-lab] .work{padding:10px}#main[data-response-lab] #steps button{padding:8px 3px}#main[data-response-lab] #controls button{font-size:13px}#main[data-response-lab] .guide{padding:0}#main[data-response-lab] #measurement{font-size:14px}}#main[data-response-lab] #files{padding:10px 14px;background:#132c3b;margin:10px 0 16px}#main[data-response-lab] #fileHint{color:var(--green);font-size:14px;margin-left:6px}#main[data-response-lab] #downloads{display:grid;gap:10px}#main[data-response-lab] #downloads>div{display:grid;grid-template-columns:minmax(0,240px) 1fr;align-items:center;gap:12px}#main[data-response-lab] #downloads .dl{font-size:15px;color:#cff4a0;display:block;background:#0e202e}#main[data-response-lab] #downloads .dl span{display:block;color:#e1eef3;font:14px/1.6 monospace}#main[data-response-lab] #downloads p,#main[data-response-lab] #files p{font-size:15px;margin:6px 0}#main[data-response-lab] #downloads>div:first-child a{border-color:#94c780}@media (max-width:720px){#main[data-response-lab] #downloads>div{display:block}#main[data-response-lab] #fileHint{display:block;margin:3px 0 0 14px}}</style><meta content="noindex,follow" name="robots"/><link href="https://nii-lab.github.io/ko/courses/control-2/response-lab/index.html" rel="canonical"/><link href="../../../../assets/distribution.css" rel="stylesheet"/><script defer="" src="../../../../assets/distribution.js"></script></head><body><nav aria-label="Language" class="distribution-language"><a aria-current="page" href="index.html" hreflang="ko">한국어</a> <a href="../../../../en/courses/control-2/response-lab/index.html" hreflang="en">EN</a> </nav>
+<main data-response-lab="" id="main"><span hidden="" id="2-4"></span><span hidden="" id="2-3"></span><span hidden="" id="2-2"></span><span hidden="" id="2-1"></span><span hidden="" id="1-4"></span><span hidden="" id="1-3"></span><span hidden="" id="1-2"></span><span hidden="" id="1-1"></span><header class="row spread topline"><b>제어공학2　 /　 응답 실험실</b><span class="muted">1–2주차 복습</span></header>
+<nav id="nav"></nav>
+<section id="experiment"><div class="row spread"><small class="key" id="tag"></small><button id="reset">이 실험 처음부터</button></div>
+<details id="files"><summary>실습 파일 <span id="fileHint"></span></summary>
+<p id="filePurpose"></p><div id="downloads"><a class="dl" download="step_review.mlx" href="step_review.mlx">MATLAB · MLX ↓</a><a class="dl" download="step_review.m" href="step_review.m">M 파일 ↓</a><a class="dl" download="step_review.ipynb" href="step_review.ipynb">Python · Notebook ↓</a></div>
+<p class="soft">파일 하나에 8편이 들어 있습니다. 이미 받았다면 이번 편 번호를 찾으세요. 아래 그래프는 이 페이지에서 바로 조작할 수 있어요.</p></details>
+<div hidden="" id="bridge"></div><h1 id="title">응답 실험실</h1><p id="lead"></p>
+<div class="board"><div class="work"><div class="row" id="controls"></div><div id="fig"></div><div aria-live="polite" id="measurement"></div></div>
+<div class="guide"><div id="steps"></div><h2 id="question"></h2>
+<div><p class="muted" id="conditions"></p><div class="control" id="choose"><p id="ask"></p><div class="row" id="options"></div><span id="feedback" role="status"></span></div>
+<div hidden="" id="result"></div><div class="row act"><button id="prev">← 이전</button><button class="primary" id="next">다음 단계</button></div></div></div></div>
+<details id="code"><summary>내 화면에서 따라 하기　·　MATLAB / Python</summary><div id="how"></div><div class="row"><button id="m">MATLAB</button><button id="py">Python</button></div><pre id="sample"></pre></details>
+<details><summary>막힌 부분을 제어공학1에서 다시 보기</summary><p id="help"></p></details>
+<div id="notes"><label for="memo" id="prompt"></label><textarea id="memo" placeholder="직접 고른 값과 그림에서 확인한 근거를 남겨 보세요."></textarea><div class="row spread"><small id="status"></small><button id="save">내 실험 기록 내려받기</button></div></div>
+<details id="log"><summary>지금까지 기록한 실험</summary><div id="entries"></div></details>
+<details><summary>계산 기준과 실행 환경</summary><p>정지 상태에서 Unit Step Input을 t = 0부터 유지합니다. 시간은 초입니다. 두 주 모두 수레 앞면의 출발 위치를 0 m, 목표를 1 m로 잡습니다. 2주차에는 질량 1 kg, 점성 마찰계수 2 N·s/m인 수레에 Controller를 연결합니다. Control Force는 오른쪽이 양입니다. 별표는 1주차에 만든 비교 기준입니다. 2주차의 G는 힘에서 위치까지의 Transfer Function이고 Unity Negative Feedback을 씁니다.</p><p>첫 도달은 0~10초를 0.01초 간격으로 본 첫 표본입니다. Rise Time은 최종값의 10%부터 90%까지, Settling Time은 마지막으로 허용대를 벗어난 다음 표본부터 읽습니다. 2주차 수레의 위치 제어에서 K = 1이면 단조롭게 1에 접근합니다. K &gt; 1의 최고점은 1 + exp(−π/√(K−1))로 계산하여 반올림 전에 판정합니다. 이 식은 이번 모델의 비교용입니다.</p><p>MATLAB은 Control System Toolbox가 필요합니다. Live Script를 열고 해당 구간을 실행하세요. Python은 노트북 사본을 열어 준비 셀부터 실행하세요. NumPy, Matplotlib, python-control을 사용합니다. 파일을 내려받지 않아도 이 페이지에서 실험할 수 있습니다.</p></details>
+<p class="muted" id="foot">실험 기록은 이 브라우저에만 저장됩니다. 별도 제출이나 전송은 없습니다.</p></section></main>
+<script>const lesson=[["수레의 정지 위치", "Transient Response", "부품을 받을 자리에 정확히 멈췄을까요?", "수레 앞면을 0 m에서 1 m 눈금까지 옮겨 부품을 받습니다. 긴 레일에서 두 설정을 각각 시험했습니다.", "목표에서 최종 위치를 빼 보세요. 두 설정의 Steady-State Error(정상상태 오차)는 각각 얼마인가요?", "목표에서 벽까지 10 cm가 남아요. B가 벽에 닿을지 알려면 Transient Response(과도응답)에서 어디를 보면 될까요?", "벽은 그대로 두고 설정만 A로 바꿔 볼까요? 이번엔 공간이 충분한가요?", "정지 위치를 맞추는 일과 설치 공간을 정하는 일에 각각 어떤 기록이 필요했나요?", "11", "두 설정 모두 Steady-State Error가 0입니다. 하지만 B는 목표를 약 16.3 cm 지나갔다가 돌아옵니다. 여유가 10 cm인 기계에는 A가 맞습니다. 목표를 바꾼 뒤 자리를 잡기까지의 움직임이 Transient Response입니다.", "설치 공간을 정할 때는 Transient Response도 봅니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/performance-one/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 11주차 실습</a>에서 응답을 수치로 측정한 첫 실습을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 목표에서 최종 위치를 빼 보세요. 두 설정의 Steady-State Error(정상상태 오차)는 각각 얼마인가요?", "목표 위치에서 수레 앞면의 위치까지가 Transfer Function(전달함수) T입니다. T = B를 먼저 실행한 뒤 T = A로 바꾸고 Unit Step Response(단위 계단응답)를 비교하세요."], ["Pole과 시간에 따른 움직임", "Pole", "같은 자리에 멈추는데 왜 B만 흔들릴까요?", "작은 기계에는 A를 골랐습니다. 두 설정의 차이를 알아보려고 B(s) = 4/(s² + 2s + 4)에서 한 곳씩 바꿔 봅니다. D와 H는 원인을 확인하기 위한 비교용 식입니다.", "B와 분자만 절반인 D를 번갈아 보세요. 첫 봉우리의 시각도 절반이 됐나요?", "최종값을 지키며 두 Pole을 한 점에 모으려면 B의 2s를 4s로 바꿔 (s+2)²을 만들 수 있습니다. H는 목표를 지나치나요?", "B와 H의 Pole(극점)을 번갈아 보세요. 흔들리는 쪽의 Pole은 실수축에서 떨어져 있나요?", "B에서 D로 바꿀 때와 H로 바꿀 때, 어느 쪽에서 진동이 사라졌나요?", "11", "분자만 절반인 D는 정지 위치도 절반이고 B와 같은 Pole에서 진동합니다. A와 H는 각각 −1과 −2에 두 Pole이 겹칩니다. B의 Pole은 −1 ± 1.732j여서 진동하며 그 폭이 줄어듭니다.", "Pole에서 각 성분의 진동과 감쇠를 읽습니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/performance-one/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 11주차 실습</a>에서 Pole·Zero 조건 변경 부분을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 B와 분자만 절반인 D를 번갈아 보세요. 첫 봉우리의 시각도 절반이 됐나요?", "B와 D의 첫 봉우리 시각을 읽고, B와 H의 분모 및 Pole을 비교하세요."], ["시간 눈금과 성능 조건", "Time Response", "수레가 빨리 올라오면 바로 다음 작업을 시작해도 될까요?", "정지할 때까지 기다리지 않고 준비를 시작합니다. 긴 레일에서 수레 앞면이 0.9 m에 처음 닿으면 집게가 부품을 집습니다. 내려놓는 동안에는 받침이 집게 아래의 허용 범위를 지켜야 합니다. 두 신호를 언제 보낼까요?", "센서가 처음 울린 시각부터 볼까요? 10%에서 90%까지 걸린 Rise Time(상승시간)은 얼마인가요?", "Overshoot(오버슈트)를 확인한 뒤 허용 범위를 ±2 cm에서 ±5 cm로 넓히세요. Settling Time(정착시간)은 어떻게 달라지나요?", "벽이 1.20 m에 있을 때 어느 설정이 준비 신호를 먼저 보낼까요? 벽을 1.10 m로 옮겨도 그 설정을 쓸 수 있을까요?", "집게가 부품을 집을 때와 내려놓을 때 각각 어떤 시간을 썼나요?", "11", "0.9 m 센서는 1.07초에 처음 울립니다. 10%에서 90%까지 걸린 시간은 0.82초입니다. ±2% 안에 머무는 때는 4.04초, ±5%는 2.65초입니다. 1.20 m 벽에서는 B가 먼저 준비 신호를 보내고 1.10 m 벽에서는 A만 쓸 수 있습니다.", "빨리 도착해도 Settling Time은 길 수 있습니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/performance-one/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 11주차 실습</a>에서 응답을 수치로 측정한 첫 실습을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 센서가 처음 울린 시각부터 볼까요? 10%에서 90%까지 걸린 Rise Time(상승시간)은 얼마인가요?", "band를 0.02에서 0.05로 바꾸고 되돌리세요. 다음에는 limit만 1.20에서 1.10으로 바꿔 보세요."], ["별표 곡선 만들기", "Second-Order System", "B의 움직임을 한 배 반 빠르게 재생한 것처럼 만들 수 있을까요?", "벽까지 20 cm가 남는 넓은 기계에서 같은 움직임으로 더 일찍 자리 잡게 해 봅시다. B는 Second-Order System(2차계)입니다. Natural Frequency(고유진동수)는 2 rad/s, Damping Ratio(감쇠비)는 0.5입니다.", "0.9 m 도달 시각과 Settling Time(±2%)부터 볼까요? 같은 모양을 빠르게 재생하면 최대 위치도 바뀔까요?", "Damping Ratio 0.5에서 Natural Frequency를 2에서 3으로 키운 별표입니다. 시간축 비교에서 B의 시간축을 ⅔로 줄여 보세요. 두 시각도 같이 당겨졌나요?", "별표와 Damping Ratio 0.75 중 어느 쪽이 먼저 신호를 보낼까요? 먼저 자리를 잡는 쪽도 같을까요? B의 모양을 되찾으려면 어느 쪽을 택할까요?", "B와 별표의 두 시각과 최대 위치를 비교하세요. 2-3에서 이 메모와 별표를 다시 엽니다.", "12", "B와 별표는 1.163 m까지 가며 신호는 1.07초에서 0.71초로, Settling Time은 4.04초에서 2.70초로 줄어듭니다. Damping Ratio 0.75에서는 신호가 0.94초로 별표보다 늦지만 Settling Time은 1.92초로 더 짧습니다. 봉우리 높이도 달라집니다.", "이 표준형에서 ζ가 같으면 Overshoot도 같습니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/performance-two/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 12주차 실습</a>에서 표준형 변환과 Damping Ratio 비교 부분을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 0.9 m 도달 시각과 Settling Time(±2%)부터 볼까요? 같은 모양을 빠르게 재생하면 최대 위치도 바뀔까요?", "wn = 3에서 zeta만 0.5 → 0.75 → 0.5로 바꾸세요. 원래 B와 이번 응답을 그림에서 비교한 뒤 저장한 별표와의 최대 차이가 0인지 출력에서 확인하세요."], ["목표를 지나친 뒤 힘의 방향", "Negative Feedback", "목표에서 모터가 당기는 힘이 0인데 왜 지나칠까요?", "오른쪽 앞면의 점을 기준으로 위치를 읽습니다. 모터는 목표 1 m에서 현재 위치를 뺀 값에 4를 곱해 당기는 힘을 정합니다. 오른쪽이 양의 방향입니다. 질량은 1 kg, 점성 마찰계수는 2 N·s/m입니다.", "수레가 0.8 m에 있을 때부터 볼까요? 목표까지 얼마나 남았나요? 그럼 Control Force(제어력)는 어느 쪽을 향할까요?", "정확히 1 m일 때와 1.1 m일 때를 번갈아 보세요. 무엇의 부호가 달라졌나요?", "목표를 처음 지날 때와 돌아올 때, 속도는 어느 쪽을 향하나요? Control Force가 왼쪽을 향해도 수레가 오른쪽으로 더 가는 순간을 찾아보세요.", "모터의 Control Force가 0인 순간에도 속도가 남을 수 있는 이유는 무엇인가요?", "9", "양의 Proportional Gain을 썼기 때문에 오차와 Control Force의 부호가 같습니다. 목표를 지나면 힘이 반대로 바뀌지만, 속도는 연속적으로 변합니다. G = 1/[s(s+2)]와 K = 4를 Negative Feedback으로 연결하면 B가 됩니다.", "위치 오차가 0이어도 속도는 남을 수 있습니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/feedback-one/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 9주차 실습</a>에서 목표와 측정값을 빼는 비교점을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 수레가 0.8 m에 있을 때부터 볼까요? 목표까지 얼마나 남았나요? 그럼 Control Force(제어력)는 어느 쪽을 향할까요?", "position을 0.8 → 1 → 1.1로 바꾸세요. feedback 함수로 Negative Feedback(음의 피드백)을 연결해 T가 지난주 B와 같은지도 확인하세요."], ["어느 Pole을 볼까?", "Closed-Loop Stability", "허용선을 넘은 B는 불안정한 걸까요?", "긴 레일에서 목표를 넘은 만큼을 위로 그리려고 위치에서 목표를 뺍니다. 앞 편의 Control Error 1 − y와 부호가 반대입니다. 흔들림이 줄어드는 근거를 Closed-Loop Pole에서 찾아보세요.", "목표보다 위에 있는 첫 봉우리와 다음 봉우리를 비교하세요. 목표에서 얼마나 멀어졌나요?", "수레 자체인 Plant G의 Pole과 Controller를 연결한 Closed-Loop Pole(폐루프 극점) 중 어느 쪽이 방금 본 움직임을 설명할까요?", "Gain을 4에서 1로 바꾸면 분모가 (s+1)²인 A가 됩니다. 두 설정에서 안정성과 설치 공간을 따로 판단하세요.", "B가 안정한데도 작은 기계에 쓰기 어려운 이유가 뭘까요?", "14", "이 연속시간 예제에서 A와 B의 Closed-Loop Pole은 모두 허수축 왼쪽입니다. B의 Complex Pole은 진동을 만들지만 실수부가 음수여서 진폭은 줄어듭니다.", "안정한 응답도 이동 상한을 넘을 수 있습니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/stability/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 14주차 실습</a>에서 분모의 근으로 안정성을 판정한 부분을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 목표보다 위에 있는 첫 봉우리와 다음 봉우리를 비교하세요. 목표에서 얼마나 멀어졌나요?", "G와 T의 Pole을 따로 출력하고 K를 4에서 1로 바꿔 같은 절차를 반복하세요."], ["별표 곡선 다시 만들기", "Proportional Gain", "Gain 하나만 바꿔서 별표 곡선을 만들 수 있을까요?", "1-4의 별표를 다시 불러왔습니다. 바꿀 수 있는 것은 위치 오차에 곱하는 Proportional Gain(비례 이득) K 하나입니다. 0.9 m 도달 시각과 최대 위치부터 읽으세요.", "K=4에서 B가 됩니다. T(s) = K/(s²+2s+K)의 분자와 분모 끝을 별표와 같게 하려면 K를 얼마로 해야 할까요?", "K를 4에서 9로 바꿔 보세요. 준비 신호가 더 일찍 오나요? 1.20 m에 있는 벽까지 여유가 있나요?", "두 분모를 위아래로 놓습니다. 상수항 9를 맞춘 뒤에도 다른 항이 있나요? 두 응답을 겹쳐 확인하세요.", "1-4에서는 됐던 일을 이 수레에서는 왜 Gain만으로 할 수 없을까요?", "12", "K=9이면 신호가 0.62초에 오지만 최대 위치는 1.329 m입니다. 별표는 0.71초와 1.163 m입니다. Natural Frequency는 3 rad/s로 같아도 가운데 항이 2s와 3s라 Damping Ratio가 1/3과 0.5로 다릅니다. K 하나로 이 두 값을 따로 정할 수 없습니다.", "이 수레의 Gain 하나로는 두 값을 따로 정할 수 없습니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/performance-two/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 12주차 실습</a>에서 Damping Ratio 비교 부분을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 K=4에서 B가 됩니다. T(s) = K/(s²+2s+K)의 분자와 분모 끝을 별표와 같게 하려면 K를 얼마로 해야 할까요?", "별표를 그대로 두고 K = 4와 9에서 각각 Closed Loop를 다시 만드세요. 첫 봉우리와 Pole을 대조합니다."], ["벽까지의 거리와 Damping Ratio", "Damping Ratio", "벽이 1.10 m에 있다면 K = 2와 K = 3 중 어느 쪽을 쓸까요?", "작은 기계에서 K = 1이면 신호가 늦고, K = 4이면 벽에 닿습니다. 그 사이의 2와 3을 시험합니다. T(s) = K/(s² + 2s + K)의 Damping Ratio(감쇠비)로 후보를 좁혀 보세요.", "10% 선과 곡선이 만나는 점에서 아래로 내려가 보세요. 어느 후보의 Damping Ratio가 경계보다 큰가요?", "K = 2와 3을 차례로 실행합니다. 예상했던 후보가 상한을 지켰나요? 통과한 후보의 0.9 m 도달 시간을 A와 비교하세요.", "이제 두 후보 사이의 2.5를 10%에서 검증합니다. 5%로 줄여 다시 확인하세요. 그 상태에서 Gain을 2로 바꾸면 어떨까요?", "Gain은 그대로인데 여유가 10 cm에서 5 cm로 줄면 왜 선택이 달라질까요? Damping Ratio의 경계를 떠올려 보세요.", "12", "벽에 닿는 경계보다 Damping Ratio가 커야 합니다. K=2.5는 7.7 cm 더 가므로 10 cm일 때만 쓸 수 있습니다. K=2는 4.3 cm만 더 가서 5 cm에서도 쓸 수 있고, 신호는 3.89초에서 1.88초로 앞당겨집니다.", "공간의 제약을 Damping Ratio 조건으로 바꿉니다.", "<a href=\"https://nii-lab.github.io/ko/courses/control-1/performance-two/assignment.html#lab-activities\" target=\"_blank\" rel=\"noopener\">제어공학1 12주차 실습</a>에서 성능 조건과 설계 범위 계산 및 설계 후 검증 부분을 확인하세요. 같은 주차의 기존 강의 영상과 함께 볼 수 있습니다. 돌아오면 10% 선과 곡선이 만나는 점에서 아래로 내려가 보세요. 어느 후보의 Damping Ratio가 경계보다 큰가요?", "allow를 10에서 5로 바꿔 경계 Damping Ratio와 예측을 먼저 보세요. 그다음 응답의 최고점을 확인하세요."]], sources=[["%% 1-1  |  수레의 정지 위치와 필요한 공간\n% 긴 레일에서 수레 앞면이 0 m에서 출발해 1 m에 정착하도록 합니다.\n% 같은 수레에 두 설정 A와 B가 있습니다. 목표 위치에서 앞면 위치까지의 Transfer Function(전달함수)입니다.\n% Control System Toolbox에서 Run Section을 누르세요. 두 설정의 Steady-State Error(정상상태 오차)부터 읽습니다.\nt = (0:0.01:10)';\nA = tf(1,[1 2 1]); B = tf(4,[1 2 4]);\ndisp('Final error in metres: A and B')\ndisp([1-dcgain(A) 1-dcgain(B)])\n% 설치 공간 검토: 기계 안쪽 벽은 출발점에서 1.10 m 떨어져 있습니다.\n% 벽이 없는 긴 레일에서의 운동을 계산합니다. B를 본 다음 T = A로 바꾸고 다시 실행하세요.\nT = B;\ny = step(T,t);\nfigure; plot(t,y,'LineWidth',2); grid on\nyline(1,'--','Target'); yline(1.10,':','Wall location');\nylim([0 1.4]); xlabel('Time (s)'); ylabel('Front position (m)');\ndisp('Largest sample on the long rail (m)'); disp(max(y))\n% 표본에서 가장 멀리 간 위치를 읽습니다. A는 1-(1+t)*exp(-t)로 1에 아래에서 접근합니다.\n\n", "print('Steady-State Error A, B (m)', 1-ctl.dcgain(A), 1-ctl.dcgain(B))\nT = B\ntm, y = ctl.step_response(T, t)\nshow({'Front': y}, [1,1.10], 'Front position (m)')\nprint('긴 레일에서 가장 멀리 간 위치 (m, 표본 기준)', np.max(y))"], ["%% 1-2  |  봉우리가 사라지는 조건\n% A와 B의 차이를 찾는 모의실험입니다. D와 H는 식에서 한 가지씩 바꾼 비교용 모델입니다.\n% 먼저 분자만 절반으로 줄입니다. 다시 B에서 시작해 분모의 2s만 4s로 바꿉니다.\n% 세 모델 중 같은 시각에 첫 봉우리가 생기는 두 모델을 예상하세요.\nt = (0:0.01:10)';\nB = tf(4,[1 2 4]); D = tf(2,[1 2 4]); H = tf(4,[1 4 4]);\ndisp('B, D, H poles'); disp([pole(B) pole(D) pole(H)])\nb = step(B,t); d = step(D,t); h = step(H,t);\n[~,i] = max(b); [~,j] = max(d);\ndisp('B and D first peak (s)'); disp([t(i) t(j)])\nfigure; tiledlayout(2,1); nexttile\nplot(t,b,t,d,'--','LineWidth',1.8); legend('B','D'); grid on\nxlabel('Time (s)'); ylabel('Output')\nnexttile; plot(t,b,t,h,'--','LineWidth',1.8); legend('B','H'); grid on\nxlabel('Time (s)'); ylabel('Output')\n% H의 두 Pole(극점)은 -2에 겹칩니다. 분자에 상수를 곱하는 경우와 Zero를 추가하는 경우를 구별하세요.\n\n", "D = ctl.tf([2],[1,2,4])\nH = ctl.tf([4],[1,4,4])\nb, d = response(B), response(D)\nfor label, T in [('B',B),('D',D),('H',H)]:\n    print(label,ctl.poles(T))\nprint('첫 봉우리 시각 (s)',t[np.argmax(b)],t[np.argmax(d)])\nshow({'B':b,'D':d})\nshow({'B':b,'H':response(H)})"], ["%% 1-3  |  세 개의 눈금\n% 영상과 같은 0.01초 표본 기준입니다. 90% 도달 시각과 Rise Time(상승시간)을 비교하세요.\nt = (0:0.01:10)';\nB = tf(4,[1 2 4]);\ny = step(B,t);\nf = dcgain(B);\ni10 = find(y >= 0.1*f,1);\ni90 = find(y >= 0.9*f,1);\n[pk,ip] = max(y);\n% 집게는 0.9 m에서 준비합니다. 내리는 동안에는 위치가 허용대를 지켜야 합니다.\nband = 0.02; % 0.05로 바꾸면 어느 시간이 바뀔까요?\nisettled = find(abs(y-f) > band*f,1,'last')+1;\ndisp('10%, 90%, Rise Time (s), Overshoot (%), Settling Time (s)')\ndisp([t(i10) t(i90) t(i90)-t(i10) 100*(pk-f)/f t(isettled)])\nfigure; plot(t,y,'LineWidth',2); hold on\nplot(t([i10 i90 ip isettled]),y([i10 i90 ip isettled]),'o')\nyline(f*(1-band),'--'); yline(f*(1+band),'--'); grid on\nxlabel('Time (s)'); ylabel('Output');\n% stepinfo는 경계 통과 시각을 보간할 수 있습니다. 같은 허용대로 대조하세요.\ndisp(stepinfo(y,t,f,'SettlingTimeThreshold',band))\n\n% 상한을 지키는 후보 중 0.9에 먼저 도달한 쪽을 고릅니다. 1.10으로 바꾸세요.\nlimit = 1.20;\na = step(tf(1,[1 2 1]),t);\ndisp('A then B / first 0.9 (s), max sample, passes')\nfor curve = [a y]\n    disp([t(find(curve>=.9,1)) max(curve) max(curve)<limit])\nend\n\n", "band = 0.02\ny = response(B)\nf = ctl.dcgain(B)\nt10, t90 = first(y, .1*f), first(y, .9*f)\nts = t[np.flatnonzero(abs(y-f) > band*f)[-1]+1]\nshow({'B':y}, [f*(1-band),f*(1+band)])\nprint('첫 10%, 첫 90%, Rise Time (s)', t10, t90, round(t90-t10,2))\nprint('Overshoot (%) / Settling Time (s)', round(100*(max(y)/f-1),1),ts)\nlimit = 1.20  # 벽 위치를 1.10으로 낮추면 어느 후보가 남을까요?\nfor name,v in [('A',response(A)),('B',y)]:\n    print(name,'0.9 첫 기록, 최고 표본, 통과',first(v,.9),max(v),max(v)<limit)"], ["%% 1-4  |  별표 곡선 만들기\n% Zero가 없는 표준형 Second-Order System입니다. B에서 wn만 2에서 3으로 바꿉니다.\n% 준비 신호와 Settling Time(정착시간)이 언제인지, 목표를 얼마나 지나는지 확인하세요.\n% zeta를 0.75로 바꾸면 어느 신호가 늦고 어느 시각이 빨라지나요?\n% 0.5로 돌리고 별표와의 차이를 읽습니다. 그림은 원래 B와 이번 응답을 비교합니다.\nt = (0:0.01:10)';\nB = tf(4,[1 2 4]);\n% wn = Natural Frequency(고유진동수), zeta = Damping Ratio(감쇠비)\nwn = 3; zeta = 0.5;\ntrial = tf(wn^2,[1 2*zeta*wn wn^2])\nstar = tf(9,[1 3 9]); % 2-3에서도 그대로 쓸 기준\nb = step(B,t); y = step(trial,t);\n% 1-3과 같은 0.01초 간격에서 비교합니다.\ndisp('B then trial / first 0.9 (s), Settling Time 2% (s), peak (m), peak time (s)')\nfor v = [b y]\n    first90 = find(v>=0.9,1);\n    lastOut = find(abs(v-1)>0.02,1,'last');\n    [top,idx] = max(v);\n    if lastOut < numel(t)\n        settled = t(lastOut+1);\n    else\n        settled = NaN;\n    end\n    disp([t(first90) settled top t(idx)])\nend\nfigure; plot(t,b,'--','Color',[.1 .45 .78],'LineWidth',2); hold on\nplot(t,y,'Color',[.9 .43 .05],'LineWidth',2); grid on; ylim([0 1.4])\nlegend('B','Trial'); xlim([0 6]); xlabel('Time (s)'); ylabel('Output')\n% 별표 곡선과 일치할 때 분모 가운데 항을 확인하세요.\ndisp('largest difference from star'); disp(max(abs(y-step(star,t))))\n\n", "wn, zeta = 3, 0.5\ntrial = ctl.tf([wn**2],[1,2*zeta*wn,wn**2])\nstar = ctl.tf([9],[1,3,9])\nprint(trial)\nb, y = response(B), response(trial)\nfor name,v in [('B',b),('Trial',y)]:\n    outside = np.flatnonzero(abs(v-1) > .02)\n    idx = outside[-1]+1 if outside.size else 0\n    settled = t[idx] if idx < len(t) else np.nan\n    print(name,'첫 0.9 m (초), Settling Time (±2%, 초), 최대 위치 (m), 첫 봉우리 (초)',\n          first(v,.9), settled, round(max(v),3), t[np.argmax(v)])\nshow({'B':b,'Trial':y})\nprint('별표와 최대 차이',max(abs(y-response(star))))"], ["%% 2-1  |  목표를 지나쳤을 때 Control Force가 향하는 쪽\n% 수레 질량 1 kg, 점성 마찰 2 N*s/m, 목표 1 m. 양의 방향은 오른쪽입니다.\n% 위치를 0.8, 1, 1.1 m로 바꿔 보세요. Control Force와 속도를 구분하세요.\ns = tf('s'); G = 1/(s*(s+2));\nK = 4; position = 0.8;\ne = 1-position; u = K*e;\ndisp('error (m) / control force (N)'); disp([e u])\nT = feedback(K*G,1)\nB = tf(4,[1 2 4]);\nt = (0:0.01:10)';\ny = step(T,t);\ndisp('largest difference from B'); disp(max(abs(y-step(B,t))))\nfigure; plot(t,y,'LineWidth',2); yline(1,'--'); grid on\nxlabel('Time (s)'); ylabel('Position (m)');\n\n% 같은 위치 1 m를 다시 지날 때의 속도입니다. 부호가 같을까요?\ncrossing = (pi-atan(sqrt(3)) + [0 pi])/sqrt(3);\nvelocity = 4/sqrt(3)*exp(-crossing).*sin(sqrt(3)*crossing);\ndisp('time (s) / speed with sign (m/s)'); disp([crossing' velocity'])\n\n", "K = 4\nposition = 0.8\ne = 1-position\nu = K*e\nprint('오차 (m) / Control Force (N)', round(e,2), round(u,2))\nT = ctl.feedback(K*G,1)\nprint(T)\nprint('B와 최대 차이',max(abs(response(B)-response(T))))\ncrossing = (np.pi-np.arctan(np.sqrt(3))+np.array([0,np.pi]))/np.sqrt(3)\nprint('1 m를 지나는 시각',crossing,'속도',4/np.sqrt(3)*np.exp(-crossing)*np.sin(np.sqrt(3)*crossing))\nshow({'Closed Loop':response(T)}, [1], 'Position (m)')"], ["%% 2-2  |  진동이 줄어드는 근거\n% pole(G)와 pole(T) 중 목표에서 위치까지의 응답을 설명하는 것은 어느 쪽인가요?\n% K = 1도 시험합니다. 중근은 그림에서 한 점에 겹칩니다.\ns = tf('s'); G = 1/(s*(s+2)); K = 4;\nT = feedback(K*G,1);\ndisp('Plant'); disp(pole(G)); disp('Closed loop'); disp(pole(T))\ndisp('Roots of the denominator'); disp(roots([1 2 K]))\nt = (0:0.01:10)'; y = step(T,t);\nfigure; plot(t,y-1,'LineWidth',2); yline(0,'--'); grid on\nxlabel('Time (s)'); ylabel('Position minus target (m)');\n% Control Error는 1-y입니다. 목표를 넘은 쪽이 위로 보이도록 y-1을 그렸습니다.\n% K = 4에서 처음과 다음 봉우리의 높이를 목표 기준으로 읽어 보세요.\n\n", "K = 4\nT = ctl.feedback(K*G,1)\nprint('장치', ctl.poles(G))\nprint('Closed Loop', ctl.poles(T))\nprint('분모의 근', np.roots([1,2,K]))\nshow({'Position minus target':response(T)-1},[0],'Deviation (m)')"], ["%% 2-3  |  별표와 수레의 응답 비교\n% 1-4의 별표를 다시 불러옵니다. 1 m 목표에 대한 위치로 읽습니다.\n% 0.9 m 준비 신호와 최대 위치를 1-4와 같은 순서로 읽습니다.\n% K = 4로 B를 확인합니다. 9로 바꾸기 전에 별표와 겹칠지 예상하세요.\n% K를 바꿀 때마다 feedback을 포함해 구간 전체를 다시 실행하세요.\ns = tf('s'); G = 1/(s*(s+2)); t = (0:0.01:10)';\nstar = tf(9,[1 3 9]);\nK = 4;\nT = feedback(K*G,1)\ndisp('star vs cart poles'); disp([pole(star) pole(T)])\nref = step(star,t); y = step(T,t);\ndisp('star then cart / first 0.9 (s), peak, overshoot (%)')\nfor v = [ref y]\n    disp([t(find(v>=0.9,1)) max(v) 100*(max(v)-1)])\nend\nfigure; plot(t,ref,'--','Color',[.9 .43 .05],'LineWidth',2); hold on\nplot(t,y,'Color',[.13 .55 .22],'LineWidth',2); grid on; ylim([0 1.4])\nlegend('Star','Cart'); xlim([0 6]); xlabel('Time (s)'); ylabel('Position (m)')\n% 분모의 상수항을 9로 맞췄을 때 s의 계수도 일치하나요?\ndisp('star then cart / wn, zeta'); disp([3 .5;sqrt(K) 1/sqrt(K)])\n\n", "star = ctl.tf([9],[1,3,9])\nK = 4\nT = ctl.feedback(K*G,1)\nprint(star,T)\nfor name,sys in [('Star',star),('Cart',T)]:\n    v = response(sys)\n    print(name,ctl.poles(sys),'첫 0.9 (s), 최고점, Overshoot (%)',first(v,.9),max(v),100*(max(v)-1))\nshow({'Star':response(star),'Cart':response(T)},[1],'Position (m)')\nprint('수레의 Natural Frequency와 Damping Ratio',np.sqrt(K),1/np.sqrt(K))"], ["%% 2-4  |  허용 Overshoot를 Damping Ratio 조건으로 바꾸기\n% 표준형 Second-Order System K/(s^2+2s+K)에서 wn=sqrt(K), zeta=1/sqrt(K)입니다.\n% 최종값은 1 m입니다. 벽과의 접촉 기준을 10%에서 5%로 줄일 때 K=2.5가 통과할지 예상하세요.\n% 먼저 Damping Ratio를 대조합니다. 필요한 식은 아래에 있습니다.\nallow = 10; % percent, 10 or 5\ncandidate = 2.5; % 1 to 4\nassert(allow>0 && allow<100 && candidate>=1 && candidate<=4)\nr = -log(allow/100);\nzmin = r/sqrt(pi^2+r^2);\nks = [1 4 9 2 3 candidate];\nzeta = 1./sqrt(ks);\ndisp('K / damping ratio / boundary / predicted pass')\ndisp([ks' zeta' zmin*ones(size(ks')) (zeta'>zmin)])\n% 예측한 다음 Step Response로 확인합니다. 후보가 경계에 가까울 때는 반올림 전 값으로 판정합니다.\ns = tf('s'); G = 1/(s*(s+2)); t = (0:0.01:10)';\nfigure; hold on; grid on\ndisp('K / predicted OS (%) / sampled OS (%) / first 0.9 m (s)')\nfor K = unique(ks,'stable')\n    T = feedback(K*G,1); y = step(T,t);\n    z = 1/sqrt(K);\n    predicted = 0; % K=1: critical damping\n    if z<1\n        predicted = 100*exp(-pi*z/sqrt(1-z^2));\n    end\n    observed = 100*max(0,max(y)-1);\n    disp([K predicted observed t(find(y>=0.9,1))])\n    if ismember(K,[2,3,candidate])\n        plot(t,y,'DisplayName',sprintf('K = %.2f',K),'LineWidth',1.6)\n    end\nend\nyline(1+allow/100,'--','DisplayName','Limit'); legend show\nxlabel('Time (s)'); ylabel('Position (m)');\n% K=2와 3 사이의 2.5를 비교합니다. 10%에서 5%로 줄이면 2.5와 2 중 어느 값이 남나요?\n", "allow = 10\ncandidate = 2.5\nassert 0 < allow < 100 and 1 <= candidate <= 4\nr = -np.log(allow/100)\nzmin = r/np.sqrt(np.pi**2+r**2)\nks = list(dict.fromkeys([1,4,9,2,3,candidate]))\nprint('벽과 접촉하는 경계 Damping Ratio', zmin)\nfor K in ks:\n    zeta = 1/np.sqrt(K)\n    print('K, Damping Ratio, 예상 통과', K, round(zeta,4), zeta>zmin)\n\n# 예측을 마친 뒤 확인\ncurves = {}\nfor K in ks:\n    zeta = 1/np.sqrt(K)\n    predicted = 0 if K == 1 else 100*np.exp(-np.pi*zeta/np.sqrt(1-zeta**2))\n    y = response(ctl.feedback(K*G,1))\n    measured = 100*max(0,max(y)-1)\n    print('K, 예상(%), 측정(%), 최대 표본(m), 첫 0.9 m(초)',K,round(predicted,3),round(measured,3),round(max(y),3),first(y,.9))\n    if K in [2,3,candidate]:\n        curves[f'K={K}'] = y\nshow(curves,[1+allow/100],'Position (m)')"]];const $=s=>document.getElementById(s), F=(x,n=2)=>x.toFixed(n), abs=Math.abs, green='#cff4a0',cyan='#87d7ff',gold='#ffc58a',grey='#a6bdc9',grid='#375366';
+const names=['1-1','1-2','1-3','1-4','2-1','2-2','2-3','2-4'],tags=["Transient Response", "Pole", "Time Response", "Second-Order System", "Negative Feedback", "Closed-Loop Stability", "Proportional Gain", "Damping Ratio"];
+const key='ce2-lab-2027-position-3';let entries={};try{entries=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+let e=0,h=0,lang=0,opt=0,raf=0,cursor=0,added=new Set(),revealed=false;
+const Y=(k,t)=>k===1?1-(1+t)*Math.exp(-t):1-Math.exp(-t)*(Math.cos(Math.sqrt(k-1)*t)+Math.sin(Math.sqrt(k-1)*t)/Math.sqrt(k-1));
+function model(k,r=1,band=.02,rate=1){
+ const y=Array.from({length:1001},(_,i)=>r*Y(k,rate*i/100)), a=y.findIndex(v=>v>=.1*r)/100,d=y.findIndex(v=>v>=.9*r)/100,top=Math.max(...y),p=y.indexOf(top)/100,st=(y.findLastIndex(v=>abs(v-r)>band*r)+1)/100;
+ return {k,r,y,a,d,top,p,st,peak:k===1?r:r*(1+Math.exp(-Math.PI/Math.sqrt(k-1)))}
+}
+const A=model(1),B=model(4),C=model(9);
+const line=(x,y,u,v,c=grid,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`;
+const text=(x,y,s,c=grey,a='middle',size=19)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${a}" font-weight="550" paint-order="stroke" stroke="#102636" stroke-width="4" stroke-linejoin="round">${s}</text>`;
+const dot=(x,y,c=gold)=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#122631" stroke-width="2"/>`;
+const svg=(s,label,H=345)=>`<svg viewBox="0 0 640 ${H}" class="graph" aria-label="${label}" role="img">${s}</svg>`;
+function plot(d,{other,mark='peak',limit,band,dev=false,end=10,unit=e>3?'위치 (m)':'출력',at,cuts=[]}={}){
+ const X=t=>58+552*t/end,Y=v=>287-173*v;let s=text(58,23,dev?'목표와의 차이 (m)':unit,grey,'start');
+ for(const v of [0,.5,1,1.4])s+=line(58,Y(v),610,Y(v),grid,1.5,'4 6')+text(46,Y(v)+6,dev?+(v-1).toFixed(1):v,grey,'end');
+ for(let t=0;t<=end;t+=end===10?2:1)s+=text(X(t),315,t);
+ s+=text(612,340,'시간 (초)',grey,'end');
+ if(band)s+=`<rect x="58" y="${Y(1+band)}" width="552" height="${346*band}" fill="#6cb6ea" opacity=".5"/>`+line(58,Y(1+band),610,Y(1+band),cyan,1)+line(58,Y(1-band),610,Y(1-band),cyan,1);
+ if(limit)s+=line(58,Y(limit),610,Y(limit),gold,2,'6 5')+text(607,Y(limit)-9,'상한 '+F(limit),gold,'end');
+ const curve=(m,c,dash)=>`<polyline points="${m.y.slice(0,end*100+1).map((v,i)=>F(X(i/100),1)+','+F(Y(v),2)).join(' ')}" fill="none" stroke="${c}" stroke-width="3.3" stroke-dasharray="${dash}"/>`;
+ if(other)s+=curve(other,cyan,'8 5');
+ s+=curve(d,green,'');
+ function pin(t,v,label,dx=14,dy=-13,c=gold){
+ s+=line(X(t),Y(v),X(t),287,c,1.6,'4 6')+dot(X(t),Y(v),c);
+ if(label)s+=text(X(t)+dx,Y(v)+dy,label,c,dx<0?'end':'start',20)}
+ if(mark==='peak'&&d.k>1)pin(d.p,d.top,'최고 '+F(d.top,e===1?4:3),14,d.r<1?57:-13);
+ if(mark==='peak'&&d.k===1)s+=text(603,94,'1로 수렴',green,'end');
+ if(mark==='rise'){pin(d.a,d.r*.1,'10%  '+F(d.a)+'초',20,-9);pin(d.d,d.r*.9,'90%  '+F(d.d)+'초',16,33)}
+ if(mark==='settle')pin(d.st,d.y[Math.round(100*d.st)],F(d.st)+'초 이후',15,-31);
+ if(mark==='peaks')for(const t of [1.81,3.63,5.44])pin(t,d.y[Math.round(100*t)],(Yval=>((Yval>=1?'+':'')+F(Yval-1,3)))(d.y[Math.round(100*t)]),9,t===3.63?40:-19);
+ if(mark==='time'){pin(d.d,.9,F(d.d)+'초',other?9:12,other?99:34);if(other&&other.k!==d.k)pin(other.d,.9,F(other.d)+'초',10,47,cyan)}
+ if(at!==undefined)pin(at,d.y[Math.round(at*100)],F(at)+'초',18,-25);
+ return svg(s,unit+'에 대한 Step Response')
+}
+function cart(pos,force){
+ const x=100+333*pos-45,tip=force>0?x+45:x-45,head=tip+force*103;
+ let s=line(48,148,590,148,grey,3)+line(433,30,433,172,gold,2,'5 6')+text(433,24,'목표 1 m',gold)+text(100,177,'0')+text(625,177,'오른쪽 +',grey,'end');
+ s+=`<rect x="${x-45}" y="78" width="90" height="45" rx="7" fill="#5c94a9"/>`+text(x,108,'1 kg','#fff')+dot(x+45,82,gold);
+ for(let j of [-26,26])s+=`<circle cx="${x+j}" cy="135" r="12" stroke="#93b6c6" fill="#132433" stroke-width="3"/>`;
+ if(abs(force)>.01)s+=line(tip,97,head,97,green,5)+`<path d="M${head} 97 l${-11*Math.sign(force)} -7 v14Z" fill="${green}"/>`;
+ return svg(s+text(318,210,'Control Force  '+F(force)+' N',green), '수레에 가해지는 Control Force',224)}
+function poles(k){
+ let s=line(66,165,586,165,grey)+line(445,35,445,308,grey)+text(586,196,'실수부',grey,'end')+text(456,29,'허수부',grey,'start');
+ for(let j of [-2,-1,0])s+=text(445+150*j,199,j);
+ const ps=k===-2?[[-2,0]]:k===0?[[-2,0],[0,0]]:k===1?[[-1,0]]:[[-1,Math.sqrt(k-1)],[-1,-Math.sqrt(k-1)]];
+ for(let [r,i] of ps){const x=445+150*r,y=165-56*i;s+=line(x-8,y-8,x+8,y+8,green,4)+line(x-8,y+8,x+8,y-8,green,4)+text(k===-2?x+60:x-18,y-14,k===-2?'−2 (중근)':k===1?'−1 (중근)':i?'−1 '+(i>0?'+':'−')+' 1.732j':'',green,'end')}
+ return svg(s+text(48,32,e===1?(k===-2?'응답 H':'응답 B'):k?'Closed-Loop T':'Plant G',cyan,'start'),'Pole의 실수부와 허수부')}
+function choices(labels){$('controls').innerHTML=labels.map((s,j)=>`<button data-opt="${j}" class="${j===opt?'active':''}" aria-pressed="${j===opt}">${s}</button>`).join('');$('controls').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{opt=j;paint()})}
+function graph(g,m){$('fig').innerHTML=g;$('measurement').innerHTML=m}
+function ask(q,answers,correct,reason){$('ask').textContent=q;$('options').innerHTML='';$('feedback').textContent='';
+ answers.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{for(let btn of $('options').children)btn.className='';b.className='active';$('feedback').textContent=(i===correct?'맞아요. ':'여기서 한 가지만 더 볼게요. ')+reason};$('options').append(b)})}
+function paint(){
+ let a=opt;
+ $('bridge').hidden=![3,6].includes(e)
+ $('bridge').innerHTML=e===3?'<a href="#2-3-1">★  2-3에서 별표 곡선 다시 열기 →</a>':'<a href="#1-4-2">← 1-4의 별표 곡선으로</a>'
+ if(revealed){revealed=false;$('result').hidden=true;$('next').textContent='이 편 정리하기'}
+ $('controls').innerHTML='';
+ if(e===0)positionCheck(a)
+ if(e===1)reference(a)
+ if(e===2)measure(a)
+ if(e===3)standard(a)
+ if(e===4){if(h<2){choices(['0.8 m','1.0 m','1.1 m']);const p=[.8,1,1.1][a],u=4*(1-p);
+ graph(cart(p,u),`e = 1 − ${F(p,1)} = ${F(1-p,1)} m　·　<b>u = 4e = ${F(u,1)} N</b>`);
+ ask('이 위치에서 Control Force는 어느 쪽인가요?',['오른쪽','0 N','왼쪽'],a,['목표가 오른쪽에 남아 있어 오차가 양수입니다.','오차가 0일 때 Control Force는 0입니다. 속도는 별도로 확인합니다.','목표를 지났습니다. 오차가 음수라 왼쪽으로 당깁니다.'][a])
+ }else{motion();ask('1.35초에 왼쪽으로 힘이 작용할 때 움직임은?',['즉시 왼쪽','아직 오른쪽'],1,'위치가 1 m를 넘었어도 첫 봉우리까지 속도는 양수입니다. 힘이 움직임을 늦춥니다.')}}
+ if(e===5){choices(['봉우리','Plant G','Closed-Loop B','Closed-Loop A']);graph(!a?plot(B,{dev:true,mark:'peaks',end:7}):poles([0,0,4,1][a]),['y − 1을 그렸습니다. Control Error 1 − y와 부호가 반대입니다. 두 양의 봉우리를 비교하세요.','G의 Pole은 0과 −2입니다.','B의 Pole은 −1 ± 1.732j입니다.','A는 −1에 두 Pole이 겹칩니다.'][a]);
+ ask(['두 번째 양의 봉우리는?','목표에서 출력까지 확인할 Pole은?','안정한 응답은?'][h],[['더 큽니다','더 작습니다'],['G의 Pole','T의 Pole'],['A만','A와 B 모두']][h],1,['목표로부터 약 0.163 m였던 차이가 약 0.004 m로 줄었습니다.','Feedback까지 연결한 T를 봐야 합니다.','두 경우 모두 Closed-Loop Pole의 실수부가 음수입니다.'][h])}
+ if(e===6)revisit(a)
+ if(e===7)design(a)
+}
+function stop(){cancelAnimationFrame(raf);raf=0}
+function motion(){
+ $('controls').innerHTML='<button id="play">움직임 보기</button><label>경과 시간<input id="time" type="range" min="0" max="4" step="any" value="1.35"></label><button id="snap">1.35초</button><button id="outward">목표 첫 통과</button><button id="inward">돌아올 때</button><button id="closed">Closed-Loop B</button>';
+ const slider=$('time');let start,resume=false;
+ function frame(){let t=+slider.value,pos=Y(4,t),u=abs(pos-1)<1e-10?0:4*(1-pos),v=4/Math.sqrt(3)*Math.exp(-t)*Math.sin(Math.sqrt(3)*t);
+ const x=106+351*pos-29,o=x+29*Math.sign(u),tip=o+Math.sign(u)*Math.min(86,Math.abs(u)*74);
+ let s=line(41,166,610,166,grey,3)+line(457,46,457,173,gold,2,'5 5')+text(457,31,'목표 1 m',gold)+text(106,192,'0')+text(622,193,'오른쪽 +',grey,'end');
+ s+=`<rect x="${x-29}" y="108" width="58" height="36" rx="7" fill="#77a5bc"/>`+dot(x+29,111,gold);
+ for(let j of [-17,17])s+=`<circle cx="${x+j}" cy="155" r="10" stroke="#93b6c6" fill="#132433"/>`;
+ if(Math.abs(u)>.06)s+=line(o,124,tip,124,green,4)+`<path d="M${tip} 124 l${-9*Math.sign(u)} -6 v12Z" fill="${green}"/>`;
+ if(abs(v)>.015){let q=x+v*66;s+=line(x,83,q,83,cyan,4)+`<path d="M${q} 83 l${-8*Math.sign(v)} -6 v12Z" fill="${cyan}"/>`}
+ s+=text(45,31,F(t)+'초',grey,'start')+text(55,238,'속도 '+F(v)+' m/s',cyan,'start')+text(606,238,'Control Force '+F(u)+' N',green,'end')
+ graph(svg(s,'위치, 속도와 Control Force 방향',264),`앞면 위치 ${F(pos,3)} m · <b>연두색은 Control Force</b> · 파란색은 속도<br>앞면의 점으로 위치를 읽으세요. 느리게 재생합니다.`)
+ }
+ function pause(){stop();resume=true;$('play').textContent='이어서 보기'}
+ for(const [key,i] of [['outward',0],['inward',1]])$(key).onclick=()=>{pause();slider.value=(Math.PI-Math.atan(Math.sqrt(3))+i*Math.PI)/Math.sqrt(3);frame()}
+ $('closed').onclick=()=>{pause();graph(loopSketch(),'G = 1/[s(s+2)]　→　T = 4G/(1+4G) = 4/(s²+2s+4)　·　1-1의 B입니다.')}
+ slider.oninput=()=>{pause();frame()};$('snap').onclick=()=>{pause();slider.value=1.35;frame()};
+ $('play').onclick=()=>{if(raf){pause();return}start=performance.now()-(resume&&+slider.value<4?+slider.value*2000:0);$('play').textContent='정지';function tick(t){slider.value=Math.max(0,Math.min(4,(t-start)/2000));frame();if(+slider.value>=4){pause();resume=false;$('play').textContent='처음부터 보기'}else raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)};frame()
+}
+function reference(a){
+ if(h<2){
+  choices(h?['원래 B','2s → 4s  ·  H']:['원래 B','분자 4 → 2  ·  D'])
+  let m=!a?B:h?H:D
+  graph(plot(m,{other:a?B:null,end:6}), !a?'B　4 / (s² + 2s + 4)　·　첫 봉우리 1.81초':(h?'H　4 / (s² + 4s + 4)　·　최종값 1':'D　2 / (s² + 2s + 4)　·　첫 봉우리 1.81초')+'<br>파란 점선은 원래 B입니다.')
+  if(!h)ask('D의 첫 봉우리 시각은 B와 비교하면?',['앞당겨진다','같다'],1,'모든 시각의 출력이 절반으로 줄었습니다. 분모가 같고 분자에 상수만 곱했으므로 봉우리의 시각은 같습니다.')
+  else ask('H에서 사라진 특징은?',['1을 넘는 봉우리','최종값 1'],0,'최종값은 4/4로 같습니다. 분모가 (s+2)²으로 바뀌어 H는 아래에서 1로 접근합니다.')
+ }else{
+  choices(['B의 Pole','H의 Pole','응답 다시 보기'])
+  graph(a===2?plot(H,{other:B,end:6}):poles(a===0?4:-2),['B　−1 ± 1.732j　·　위아래로 한 쌍','H　−2, −2　·　두 점이 겹칩니다.','연두 실선 H　·　파란 점선 B'][a])
+  ask('이 중 진동 성분이 있는 모델은?',['B','H'],0,'B의 두 Pole은 허수부가 있습니다. 실수부 −1은 진동의 폭이 줄어드는 이유입니다. H의 두 Pole은 모두 실수입니다.')
+ }
+}
+function measure(a){
+ if(h===0){
+  graph(plot(B,{mark:'rise',end:6}),'첫 90% 도달 1.07초　·　첫 10% 도달 0.25초')
+  ask('10%에서 90%까지 걸린 시간은?',['1.07초','0.82초'],1,'0.25초부터 잽니다. 1.07 − 0.25 = 0.82초입니다.')
+ }else if(h===1){
+  choices(['최고점','±2% 허용대','±5% 허용대'])
+  let band=a===2?.05:.02,m=model(4,1,band)
+  graph(plot(m,{mark:a?'settle':'peak',band:a?band:null,end:6}),a?'마지막으로 띠 밖에 있다가 들어온 첫 표본　<b>'+F(m.st)+'초</b>':'최종값 1을 약 0.163만큼 초과했습니다. Overshoot는 약 16.3%입니다.')
+  ask('허용대를 넓히자 짧아진 것은?',['Rise Time','Settling Time'],1,'동일한 곡선입니다. 넓은 띠에는 더 일찍 들어가 계속 머뭅니다. 첫 진입 후 다시 나오는지도 보세요.')
+ }else{
+  choices(['상한 1.20','상한 1.10'])
+  graph(plot(B,{other:A,limit:a?1.1:1.2,mark:'time'}),'연두 실선 B　최고 1.163　·　파란 점선 A　1에 수렴')
+  ask('상한을 지키면서 0.9에 먼저 닿는 후보는?',['A','B'],a?0:1,a?'B는 상한 1.10을 넘습니다. A를 택합니다.':'둘 다 통과합니다. 1.07초에 도달한 B가 더 빠릅니다.')
+ }
+}
+const D=model(4,.5),H=model(1,1,.02,2),star=model(4,1,.02,1.5),soft=model(16/9,1,.02,2.25)
+function readout(m,name,c,y){
+ return text(58,y,name,c,'start',19)+text(280,y,F(m.d)+'초',c)+text(422,y,F(m.st)+'초',c)+text(609,y,F(m.top,3)+' m',c,'end')
+}
+function sheet(m,label,color,base,overlay=false){
+ const X=t=>58+552*t/6,Y=v=>287-173*v
+ const render=(v,c,d)=>`<polyline fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="${d}" points="${v.y.slice(0,601).map((q,i)=>F(X(i/100),1)+','+F(Y(q),2)).join(' ')}"/>`
+ let s=text(58,25,'수레 앞면 위치 (m)',grey,'start')+text(610,25,label,color,'end',20)
+ for(let v of [0,.5,1,1.4])s+=line(58,Y(v),610,Y(v),v===1?grey:grid,1.5,'4 5')+text(48,Y(v)+6,v,grey,'end')
+ for(let i=0;i<=6;i++)s+=text(X(i),315,i)
+ s+=text(612,339,'시간 (초)',grey,'end')
+ if(base)s+=render(base,base===star?gold:cyan,'8 5')
+ s+=render(m,color,'')
+ const ink=base===star?gold:cyan
+ for(let v of base?[base,m]:[m]){
+  let c=v===m?color:ink
+  s+=dot(X(v.p),Y(v.top),c)
+ }
+ if(m===C){
+  s+=line(58,Y(1.2),610,Y(1.2),gold,1.5,'6 5')+text(607,Y(1.2)-10,'벽 1.20 m',gold,'end',18)
+ }
+ s+=line(58,347,610,347)+text(58,371,'설정',grey,'start',17)+text(280,371,'0.9 m 도달',grey,'middle',17)+text(422,371,'Settling Time (2%)',grey,'middle',16)+text(609,371,'최대 위치',grey,'end',17)
+ let yy=400
+ if(base){
+   s+=readout(base,base===star?'★':base===B?'B':'B · 시간축 조정',ink,yy)
+   yy+=29
+ }
+ s+=readout(m,m===star?'★':m===soft?'ζ = 0.75':m===C?'K = 9':'B',color,yy)
+ return svg(s,'Unit Step Response · '+label,yy+15)
+}
+function saved(){
+ graph(sheet(star,'★  별표 곡선',gold,B),'<span style="color:'+gold+'"><b style="color:inherit">★　9 / (s² + 3s + 9)</b>　·　Overshoot 16.3%</span><br>파란 점선 B　·　같은 높이, 더 이른 신호와 더 짧은 Settling Time')
+}
+function standard(a){
+ if(!h){
+  graph(sheet(B,'B  ·  출발',cyan),'B　4 / (s² + 2s + 4)　·　ωₙ = 2 rad/s　·　ζ = 0.5')
+  ask('같은 모양을 빠르게 재생하면 그대로인 값은?',['최대 위치','Settling Time'],0,'같은 위치를 더 일찍 지납니다. 두 시각을 기록한 뒤 다음 단계에서 확인하세요.')
+ }else if(h===1){
+  choices(['ωₙ = 2  ·  B','ωₙ = 3  ·  ★','시간축 비교'])
+  if(a===2){
+   $('controls').insertAdjacentHTML('beforeend','<label> B의 시간축 <input type="range" min="0" max="100" id="squeeze" value="0"></label><button id="fit">⅔로 줄이기</button>')
+   const slider=$('squeeze')
+   function update(){
+    const q=1-(+slider.value)/300,v=model(4,1,.02,1/q)
+    let pic=sheet(star,'★  고정',gold,v)
+    if(+slider.value===100)pic=pic.replace('stroke-width="3.5" stroke-dasharray="8 5"','stroke-width="8" stroke-dasharray="8 5"')
+    graph(pic,'파란 점선 B의 시간축 × '+(+slider.value===100?'⅔':F(q,3))+'　·　'+(+slider.value===100?'별표와 겹쳤습니다.<br>원래 B → ★　준비 1.07 → 0.71초　·　Settling Time 4.04 → 2.70초':'주황색 별표는 그대로 둡니다.'))
+   }
+   slider.oninput=update;$('fit').onclick=()=>{slider.value='100';update()};update()
+  }else if(a)saved();else graph(sheet(B,'B  ·  출발',cyan),'Damping Ratio 0.5　·　Natural Frequency 2 rad/s')
+  ask('Damping Ratio를 유지하고 Natural Frequency를 키웠을 때 앞당겨진 것은?',['준비 신호만','준비 신호와 Settling Time 모두'],1,'최대 위치는 약 1.163 m로 같습니다. 시간축을 2/3로 줄이면 두 시각이 함께 앞당겨집니다.')
+ }else{
+  choices(['ζ = 0.75','★  ζ = 0.5로 복원'])
+  if(a)saved();else graph(sheet(soft,'ζ = 0.75',green,star),'9 / (s² + 4.5s + 9)　·　별표는 주황 점선입니다. Natural Frequency는 모두 3 rad/s입니다.')
+  if(!a)ask('신호는 더 늦어도 먼저 자리 잡는 쪽은?',['Damping Ratio 0.75','별표'],0,'ζ = 0.75에서는 덜 지나쳐 1.92초 만에 자리를 잡습니다. 대신 B와 봉우리 높이가 달라졌습니다.')
+  else ask('원래 B와 지금의 별표가 겹치려면?',['B의 시간축을 ⅔로 줄인다','그대로 비교한다'],0,'원래 시간축에서는 두 선이 다릅니다. 방금 복원한 응답과 저장한 별표의 차이는 0입니다.')
+ }
+}
+function revisit(a){
+ if(h===0){
+  saved()
+  if(entries[3]?.note){let n=document.createElement('p');n.style.margin='10px 0 0';n.textContent='1-4에서 적은 내 생각　'+entries[3].note;$('measurement').append(n)}
+  ask('별표의 분자와 분모 끝을 맞추는 K는?',['4','9'],1,'두 곳을 모두 9로 맞춘 다음, 신호가 오는 시각과 최대 위치도 같을지 예상해 보세요.')
+ }else if(h===1){
+  choices(['K = 4  ·  B','K = 9 실행','★ 다시 보기'])
+  if(a===2)saved()
+  else graph(sheet(a?C:B,'수레  ·  K = '+(a?9:4),green),a?'9 / (s² + 2s + 9)　·　Overshoot 32.9%　·　Pole −1 ± 2.828j':'4 / (s² + 2s + 4)　·　Overshoot 16.3%　·　Pole −1 ± 1.732j')
+  ask('K = 9일 때 별표보다 높아진 값은?',['최종값','첫 봉우리'],1,'둘 다 1에 수렴하지만 첫 봉우리는 1.163과 1.329로 달라집니다.')
+ }else{
+  choices(['식 비교','두 곡선 겹치기','Pole 비교'])
+  let eq=text(58,46,'Natural Frequency 3 rad/s',grey,'start',22)
+  for(let [i,tag,c,w,z] of [[0,'★',gold,3,'0.5'],[1,'K = 9',green,2,'1/3']]){
+   let y=105+125*i
+   eq+=text(56,y+14,tag,c,'start',23)+text(280,y-14,9,c,'middle',25)+line(159,y,406,y,c)+text(170,y+35,'s²  +',grey,'start',25)+text(277,y+35,w+'s',c,'middle',27)+text(321,y+35,'+  9',grey,'start',25)+text(583,y+14,'ζ = '+z,c,'end',24)
+  }
+  graph(!a?svg(eq,'별표와 수레의 분모 가운데 항 비교'):a===1?sheet(C,'수레와 별표',green,star,true):comparePoles(),['수레 T(s) = K / (s² + 2s + K)　·　가운데 항은 항상 2s입니다.','주황 점선 ★　·　연두 실선 K = 9　·　최종값은 모두 1입니다.','★  −1.5 ± 2.598j　·　수레  −1 ± 2.828j'][a])
+  ask('이 수레에서 K만 계속 바꾸면 별표와 정확히 겹칠까요?',['가능하다','불가능하다'],1,'상수항 9를 맞추려면 K는 9여야 합니다. 그때도 2s는 3s가 되지 않습니다. 두 조건을 동시에 맞출 수 없습니다.')
+ }
+}
+function comparePoles(){
+ let s=line(68,170,590,170,grey)+line(476,24,476,310,grey)+text(582,198,'실수부')+text(537,33,'허수부')
+ for(let [r,w,c] of [[-1.5,Math.sqrt(6.75),gold],[-1,Math.sqrt(8),green]]){
+  let x=476+r*180;s+=text(x,197,r,c)
+  for(let q of [1,-1]){let y=170+q*42*w;s+=line(x-8,y-8,x+8,y+8,c,4)+line(x-8,y+8,x+8,y-8,c,4)}
+ }
+ return svg(s,'별표와 수레의 Pole')
+}
+function minimum(limit){
+ const q=-Math.log(limit/100);return q/Math.hypot(Math.PI,q)
+}
+function damping(k,limit){
+ const z=1/Math.sqrt(k),cut=minimum(limit),os=v=>v===1?0:100*Math.exp(-Math.PI*v/Math.sqrt(1-v*v))
+ const x=v=>62+534*v,y=v=>276-2.25*v
+ let s=text(62,24,'Overshoot (%)',grey,'start')+text(599,336,'Damping Ratio ζ',grey,'end')
+ for(let v of [0,25,50,75,100])s+=line(62,y(v),596,y(v),grid,1)+text(50,y(v)+5,v,grey,'end',17)
+ for(let v of [0,.2,.4,.8,1])s+=text(x(v),301,v)
+ s+=`<rect x="${x(cut)}" y="51" width="${596-x(cut)}" height="225" fill="${green}" opacity=".08"/><polyline fill="none" stroke="${green}" stroke-width="3.5" points="${Array.from({length:301},(_,i)=>x(i/300)+','+y(os(i/300))).join(' ')}"/>`
+ s+=line(62,y(limit),x(cut),y(limit),gold,2,'5 4')+text(79,y(limit)-10,limit+'% 상한',gold,'start')+line(x(cut),y(limit),x(cut),285,gold,2)+dot(x(cut),y(limit))+text(x(cut),302,F(cut,3),gold)
+ s+=line(x(z),y(os(z)),x(z),136,cyan,2,'6 5')+dot(x(z),y(os(z)),cyan)+text(x(z),122,'K = '+k+'  ·  ζ ≈ '+F(z,3),cyan,z>.77?'end':'middle')+text(596,73,'허용 범위',green,'end')
+ return svg(s,'표준형 Second-Order System의 Damping Ratio와 Overshoot, 허용 상한 '+limit+'%')
+}
+function design(a){
+ if(h<2){
+  const k=a+2,m=model(k);choices(['K = 2','K = 3'])
+  if(!h){
+   graph(damping(k,10),'ζ = 1 / √K　·　경계 Damping Ratio ≈ <b>0.591</b><details><summary>표준형 Second-Order System 식 확인</summary>0 ≤ ζ &lt; 1에서 Overshoot(%) = 100 exp(−πζ / √(1−ζ²))입니다. ζ = 1이면 0%입니다. 두 분모 s² + 2ζωₙs + ωₙ²와 s² + 2s + K를 비교하면 ωₙ = √K, ζ = 1/√K입니다.</details>')
+   ask('10% 상한을 지킬 것으로 예상하는 후보는?',['K = 2','K = 3','둘 다'],0,'약 0.591이 경계이며 그보다 커야 합니다. 2에서는 0.707, 3에서는 0.577이므로 2만 남습니다.')
+  }else{
+   graph(plot(m,{limit:1.1,other:A,mark:'time'}),`<b>K = ${k}</b>　최고점 ${F(m.peak,4)} m · Overshoot ${F((m.peak-1)*100,2)}%　파란 점선은 A (K = 1)입니다.`)
+   ask('K = 3이 더 빨리 0.9 m에 도달해도 제외하는 이유는?',['최종값이 변해서','Damping Ratio가 작아 상한을 넘어서'],1,'둘 다 최종값은 1 m입니다. K = 3의 최고점은 약 1.1085 m입니다. K = 2는 약 1.0432 m로 상한을 지키고 0.9 m 도달 시간도 A보다 짧습니다.')
+  }
+  return
+ }
+ $('controls').innerHTML='<label><b id="num"></b> <input id="gain" type="range" min="1" max="4" step="0.05" value="2.5"></label><label>허용치 <select id="allow" style="font:inherit;padding:4px"><option value="10">10%</option><option value="5">5%</option></select></label><button id="verify">응답 검증</button><button id="keep">후보 담기</button><button id="empty">후보 비우기</button>'
+ const g=$('gain'),l=$('allow')
+ function render(check=false){
+  let k=+g.value,limit=+l.value,cut=minimum(limit),z=1/Math.sqrt(k)
+  $('num').textContent='K = '+F(k)
+  let summary=`Damping Ratio ${F(z,4)}　·　경계값 ${F(cut,4)}`
+  if(check){
+   const m=model(k),bound=1+limit/100
+   graph(plot(m,{limit:bound}),summary+`<br>응답의 최고 수준 ${F(m.peak,4)} m　·　0.9 m 도달 ${F(m.d)}초　·　Overshoot ${F(100*(m.peak-1))}%　·　<b>${m.peak<bound?'통과':'초과'}</b>`)
+  }else graph(damping(k,limit),summary+'　·　예상한 뒤 응답 검증을 누르세요.')
+  ask('이 설정은 '+limit+'% 조건을 지킬까요?',['통과','초과'],z>cut?0:1,'Damping Ratio '+F(z,4)+'는 경계값 '+F(cut,4)+(z>cut?'보다 큽니다.':'보다 작습니다.')+' Gain을 고정하고 허용치를 낮추면 필요한 경계 Damping Ratio가 커집니다.')
+ }
+ g.oninput=l.onchange=()=>render()
+ $('verify').onclick=()=>render(true)
+ $('keep').onclick=()=>{added.add(F(+g.value)+' ('+l.value+'%)');storeNote();$('status').textContent+=' · '+[...added].join(', ')}
+ $('empty').onclick=()=>{added.clear();storeNote()}
+ render()
+}
+
+function storeNote(){entries[e]={note:$('memo').value,values:e===7?[...added]:[]};try{localStorage.setItem(key,JSON.stringify(entries));$('status').textContent='이 브라우저에 저장됨'}catch{$('status').textContent='이 창에서만 유지됩니다. 파일로 내려받으세요.'}log()}
+function log(){$('entries').textContent=Object.entries(entries).map(([k,val])=>names[k]+'　'+val.note+(val.values.length?'　K = '+val.values.join(', '):'')).join('\n')||'기록을 남기면 여기에 모입니다.';$('entries').style.whiteSpace='pre-wrap'}
+function snippet(){$('sample').textContent=sources[e][lang];$('m').className=lang?'':'active';$('py').className=lang?'active':''}
+const downloads=Object.fromEntries([...document.querySelectorAll('#downloads a')].map(a=>{
+ const name=a.download,ext=name.split('.').pop(),row=document.createElement('div'),file=document.createElement('span')
+ file.textContent=name;a.append(file);row.append(a,document.createElement('p'));return [ext,row]
+}))
+function filesForEpisode(){
+ const no=names[e],py=[3,6,7].includes(e),primary=py?'ipynb':'m'
+ $('files').open=false
+ $('fileHint').textContent='영상 예제 · step_review.'+primary+'  /  '+no
+ $('filePurpose').textContent=['두 설정에서 수레가 가장 멀리 간 위치를 비교합니다.','B와 D의 Pole이 같은지 확인합니다.','90% 도달 시각과 Rise Time을 같은 표에서 읽습니다.','B의 움직임을 한 배 반 빠르게 만든 별표를 그립니다.','수레와 Controller를 연결해 B의 응답을 다시 그립니다.','Plant와 Closed Loop의 Pole을 비교합니다.','별표와 수레가 어디까지 가는지 비교합니다.','벽에 닿을지 먼저 예측하고 실제 응답과 대조합니다.'][e]
+ const section=no+' 구간 안에 커서를 놓고 Run Section을 누르세요.'
+ downloads.m.lastChild.textContent='MATLAB에서 열고 '+section+' Control System Toolbox가 필요합니다.'
+ downloads.mlx.lastChild.textContent='같은 실험을 MATLAB Live Editor에서 볼 때 선택하세요. '+section+' Control System Toolbox가 필요합니다.'
+ downloads.ipynb.lastChild.textContent='Jupyter 또는 Colab에서 사본을 열고 첫 코드 셀(준비)을 한 번 실행하세요. '+(e===7?'2-4의 첫 셀로 예측한 뒤 ‘이제 실행해서 대조하기’ 아래 셀을 실행하세요.':no+' 아래 코드 셀 전체를 실행하세요.')
+ $('downloads').replaceChildren(...(py?['ipynb','m','mlx']:['m','mlx','ipynb']).map(ext=>downloads[ext]))
+}
+function page(){
+ filesForEpisode()
+ stop();const [name,tag,q,cond,...rest]=lesson[e];opt=[[0,0,0],[0,1,0],[0,0,0],[0,1,0],[0,2,0],[0,2,3],[0,0,0],[0,0,0]][e][h];
+ $('title').textContent=q;$('tag').textContent=names[e]+'　/　'+name;$('lead').textContent=cond;
+ $('nav').innerHTML=tags.map((s,i)=>`<a href="#${names[i]}" class="${e===i?'active':''}">${names[i]}　${s}</a>`).join('');
+ $('steps').innerHTML=(e===0?['정지 위치','설치 공간','설정 선택']:e===6?['떠올리기','실행','비교']:e===3?['출발','더 빨리','복원']:['관찰','변경','다시 확인']).map((s,i)=>`<button data-h="${i}" class="${h===i?'active':''}">${i+1} ${s}</button>`).join('');
+ $('steps').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>go(e,i));
+ if(!e){
+  $('title').textContent=[q,'기계 안에서 수레가 벽에 닿을까요?','기계를 키우지 않고 설정만 바꿔도 될까요?'][h]
+  $('lead').textContent=[cond,'정지 위치는 두 설정 모두 정확합니다. 그런데 기계 안쪽 벽이 목표 위치에서 10 cm 앞에 있습니다.','목표는 1 m이고 벽은 1.10 m에 있습니다. 두 설정의 움직임은 벽이 없는 긴 레일에서 기록했습니다.'][h]
+  $('prompt').textContent=rest[3]
+ }
+ $('question').textContent=rest[h];$('conditions').textContent=[
+ ['A와 B는 Controller의 두 가지 설정입니다.','수레 앞면의 위치를 같은 출발점에서 잽니다.','두 기록 모두 벽이 없는 긴 레일에서 얻었습니다.'],
+ ['높이와 시간은 따로 읽습니다.','점선 B와 실선 H의 끝값을 먼저 비교합니다.','가로축은 실수부, 세로축은 허수부입니다.'],
+ ['시계의 출발점을 확인하세요.','맨 마지막으로 띠에 들어오는 순간을 봅니다.','벽의 위치를 나타내는 주황색 선에 닿는 후보는 제외합니다.'],
+ ['가로축은 시간입니다.','높이를 확인하고 시간축 비교에서 B의 시간만 줄여 보세요.','별표를 복원하면 2-3에서 같은 곡선을 다시 봅니다.'],
+ ['앞면의 점에서 위치를 읽고 모터가 당기는 방향을 보세요.','위치는 각각 다른 순간에 찍은 값입니다.','목표 첫 통과와 돌아올 때를 비교한 뒤 Closed-Loop B의 연결을 보세요.'],
+ ['첫 봉우리와 그다음 양의 봉우리를 읽습니다.','Plant G와 Closed-Loop B를 번갈아 누르세요.','A는 두 Pole이 같은 자리에 겹칩니다.'],
+ ['점선 B와 별표를 먼저 봅니다. 예상한 후 다음 실험으로 가세요.','K = 9 실행과 ★ 다시 보기를 번갈아 누르세요.','주황은 별표, 연두는 수레입니다.'],
+ ['주황색은 허용 기준, 파란색은 선택한 후보입니다.','먼저 최고점을 보고 도달 시간을 읽으세요.','허용치를 바꾸면 다시 예측할 수 있습니다.']][e][h];
+ $('result').innerHTML='<b>'+rest[6]+'</b><p style="margin:8px 0 0">'+rest[5]+'</p>';
+ $('result').hidden=true;$('next').textContent=h<2?'다음 실험 →':'이 편 정리하기';revealed=false;$('prev').disabled=!e&&!h;
+ $('prompt').textContent=e===0&&h<2?['어느 값으로 정지 위치가 정확한지 확인했나요?','B를 설치하려면 자리가 충분할까요?'][h]:rest[3];$('memo').value=entries[e]?.note||'';$('status').textContent='기록은 선택입니다.';
+ $('help').innerHTML=rest[7];$('how').innerHTML='<p>이 편 제목 위의 ‘실습 파일’에서 예제를 받으세요. MATLAB은 <b>'+names[e]+'</b> 구간만, Python은 첫 코드 셀을 실행한 뒤 <b>'+names[e]+'</b> 부분을 실행하면 됩니다. '+rest[8]+'</p>';
+ // Keep multiword names and their Korean gloss together in narrow layouts.
+ for(const id of ['title','lead','question','conditions']){
+  const node=$(id), value=node.textContent
+  const chunks=value.split(/((?:Steady-State Error|Transient Response|Transfer Function|Unit Step Response|Time Response|Rise Time|Settling Time|Damping Ratio|Natural Frequency|Second-Order System|Control Force|Negative Feedback|Control Error|Closed-Loop Pole|Closed-Loop Stability|Proportional Gain)(?:\([^()]+\))?[가-힣]*)/g)
+  node.replaceChildren(...chunks.map((chunk,i)=>{
+   if(i%2===0)return chunk
+   const phrase=document.createElement('span')
+   phrase.textContent=chunk;phrase.style.display='inline-block';phrase.style.maxWidth='100%';return phrase
+  }))
+ }
+ $('code').open=false;lang=[3,6,7].includes(e)?1:0;snippet();paint();log()
+}
+function go(n,i){if(n!==e)added=new Set(entries[n]?.values||[]);e=n;h=i;history.replaceState(null,'','#'+names[e]+'-'+(h+1));page();$('experiment').scrollIntoView()}
+$('prev').onclick=()=>go(h?e:e-1,h?h-1:2)
+$('next').onclick=()=>{if(h<2){go(e,h+1);return}if(!revealed){if(e===3&&opt!==1){opt=1;paint()}revealed=true;$('result').hidden=false;$('next').textContent=e===7?'기록 보기':'다음 편 →';$('result').scrollIntoView({block:'nearest'});return}if(e===7){$('log').open=true;$('log').scrollIntoView()}else go(e+1,0)}
+$('memo').oninput=storeNote;$('save').onclick=()=>{const a=document.createElement('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent($('entries').textContent);a.download='CE2-notes.txt';a.click()}
+$('m').onclick=()=>{lang=0;snippet()};$('py').onclick=()=>{lang=1;snippet()}
+function start(){let id=location.hash.slice(1);e=Math.max(0,names.indexOf(id.slice(0,3)));h=Number(id.split('-')[2]||1)-1;if(![0,1,2].includes(h))h=0;added=new Set(entries[e]?.values||[]);page()}
+$('reset').onclick=()=>{go(e,0)};window.onhashchange=()=>{start();$('experiment').scrollIntoView()};start();if(location.hash)requestAnimationFrame(()=>$('experiment').scrollIntoView())
+
+function loopSketch(){
+ const box=(x,w,name)=>'<rect x="'+x+'" y="22" width="'+w+'" height="45" rx="7" stroke="'+cyan+'" fill="#193a4e"/>'+text(x+w/2,51,name,cyan)
+ let trail=line(64,45,590,45,grey)+line(542,45,542,103,grey)+line(542,103,124,103,grey)+line(124,103,124,58,grey)
+ trail+=text(42,51,'목표',grey)+text(611,51,'위치',grey)+text(168,30,'오차',gold)+text(342,30,'힘',gold)+text(333,126,'측정한 위치를 뺍니다',grey)
+ trail+='<circle cx="124" cy="45" r="14" stroke="'+grey+'" fill="#102636"/>'+text(124,51,'Σ',green)+text(101,30,'+',green)+text(102,83,'−',green)
+ trail+=box(217,79,'K = 4')+box(394,110,'Plant G')
+ for(let x of [106,215,392,589])trail+='<path fill="'+grey+'" d="M'+x+' 45 l-9 -5 v10Z"/>'
+ trail+='<path fill="'+grey+'" d="M124 60 l-6 10 h12Z"/>'
+ return svg(trail+'<g transform="translate(0,145)">'+plot(B).replace(/^<svg[^>]*>/,'').replace('</svg>','')+'</g>', 'Unity Negative Feedback과 Closed-Loop B의 응답',490)
+}
+
+function layout(wall=false){
+ const x0=64,x=425,wx=461
+ let s=text(53,38,wall?'기계 안쪽의 설치 공간':'긴 레일에서 멈춘 뒤',grey,'start',22)
+ if(wall)s+=line(wx,72,wx,253,gold,6)+text(wx+15,91,'벽',gold,'start',22)+text(wx+15,121,'1.10 m',gold,'start',21)
+ s+=line(x0,226,575,226,grey,4)+line(x,94,x,252,green,2,'6 5')+text(x-12,86,'앞면 목표 1 m',green,'end',21)
+ s+='<rect x="306" y="138" width="119" height="62" rx="9" fill="#81bdda"/><circle cx="327" cy="213" r="12" fill="#102636" stroke="#acccdc" stroke-width="3"/><circle cx="404" cy="213" r="12" fill="#102636" stroke="#acccdc" stroke-width="3"/>'
+ s+=text(364,176,'수레',cyan,'middle',20)+text(x0,258,'0 m')+line(x0,213,x0,235,grey)
+ if(wall)s+=line(x,245,wx,245,gold,3)+line(443,245,443,270,gold,2)+text(443,303,'남은 공간 10 cm',gold,'middle',23)
+ else s+=text(320,303,'A와 B의 최종 위치   1 m',green,'middle',23)
+ return svg(s,'수레 앞면과 목표 위치'+(wall?' 및 벽':''))
+}
+function travel(m,other=false){
+ let s=text(56,25,'긴 레일에서 잰 앞면 위치 (m)',grey,'start')
+ const X=t=>63+t*54,Y=y=>288-y*174
+ for(const v of [0,0.5,1])s+=line(63,Y(v),603,Y(v),v===1?grey:grid,1.7,'5 6')+text(50,Y(v)+5,v,grey,'end')
+ for(let i=0;i<=10;i+=2)s+=text(X(i),316,i)
+ s+=text(599,343,'시간 (초)',grey,'end')+line(63,Y(1.1),603,Y(1.1),gold,2,'6 4')+text(596,85,'설치할 벽 1.10 m',gold,'end',20)
+ function path(v){return '<polyline fill="none" stroke-width="3" stroke="'+(v===A?cyan:green)+'" stroke-dasharray="'+(v===A?'7 5':'')+'" points="'+v.y.map((y,i)=>X(i/100).toFixed(2)+','+Y(y).toFixed(2)).join(' ')+'"/>'}
+ if(m===A||other)s+=path(A)+text(335,173,'A  ·  1 m로 접근',cyan)
+ if(m===B||other)s+=path(B)+dot(X(B.p),Y(B.top),green)+text(X(B.p),64,'B  ·  1.163 m',green)
+ return svg(s,'긴 레일에서 수레 앞면의 위치와 설치할 벽의 위치',352)
+}
+function positionCheck(a){
+ if(!h){
+  graph(layout(),'<b>부품을 받는 위치 1 m</b>　·　A와 B는 같은 수레의 제어 설정입니다.')
+  ask('두 설정의 Steady-State Error는 각각 얼마인가요?',['둘 다 0 m','A만 0 m','B만 0 m'],0,'목표에서 최종 위치를 빼면 둘 다 0입니다. 어느 설정을 써도 부품을 받을 자리에 맞습니다.')
+ }else if(h===1){
+  choices(['설치 도면','긴 레일의 B 기록'])
+  graph(a?travel(B):layout(true),a?'B가 목표를 지나간 거리 약 16.3 cm　·　기계 안쪽 여유 10 cm':'긴 레일에서 시험한 수레를 기계 안에 넣습니다. 앞면이 벽에 닿으면 안 됩니다.')
+  ask('설치 전에 긴 레일의 기록에서 어떤 값을 확인할까요?',['최종 위치','가장 멀리 간 위치'],1,'정지하기 전에 벽이 들어설 위치까지 갈 수 있습니다. B의 위치 기록을 열어 가장 높은 지점과 벽의 위치를 비교하세요.')
+ }else{
+  choices(['A의 기록','B의 기록','두 기록 비교'])
+  graph(travel(a===0?A:B,a===2),['A의 앞면은 1 m 아래에서 목표에 접근합니다.','B의 앞면은 1.163 m까지 갔다가 돌아옵니다.','A는 파란 점선, B는 연두 실선입니다. 벽의 위치는 주황색입니다.'][a])
+  ask('이 공간에 설치할 수 있는 설정은?',['A만','B만','둘 다'],0,'긴 레일에서 B의 최대 위치는 1.10 m를 지납니다. A는 1 m에 아래에서 접근합니다. 정지 위치는 같아도 필요한 공간은 다릅니다.')
+ }
+}
+
+if(new URLSearchParams(location.search).get('files')==='1')$('files').open=true
+</script></body></html>
